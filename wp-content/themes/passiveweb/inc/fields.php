@@ -66,7 +66,7 @@ function pw_font_choices()
 
 function pw_section_ids()
 {
-    return array('about', 'services', 'work', 'ai', 'included', 'training', 'quote', 'process', 'faq', 'contact');
+    return array('about', 'services', 'work', 'ai', 'included', 'training', 'process', 'faq', 'contact');
 }
 
 function pw_fields()
@@ -85,7 +85,7 @@ function pw_fields()
         'title' => 'Layout and Sections',
         'description' => 'Turn sections on or off in each section panel. Change the order here.',
         'fields' => array(
-            'section_order' => pw_f('text', 'Section order', implode(',', pw_section_ids()), array('description' => 'Comma separated, the hero always comes first. Available: about, services, work, ai, included, training, quote, process, faq, contact')),
+            'section_order' => pw_f('text', 'Section order', implode(',', pw_section_ids()), array('description' => 'Comma separated, the hero always comes first. Available: about, services, work, ai, included, training, process, faq, contact')),
             'marquee_enable' => pw_f('checkbox', 'Show the moving services ribbon under the hero', true),
             'marquee_items' => pw_f('textarea', 'Ribbon items (one per line)', "Web Design Pretoria\nWeb Development\nSoftware Development\nMobile Applications\nDigital Marketing\nHosting and Maintenance\nCyber Security\nAI Training"),
         ),
@@ -141,7 +141,7 @@ function pw_fields()
             'hero_btn1_link' => pw_f('text', 'Main button link', '#contact'),
             'hero_btn2_text' => pw_f('text', 'Second button text', 'Explore services'),
             'hero_btn2_link' => pw_f('text', 'Second button link', '#services'),
-            'hero_badge_1' => pw_f('text', 'Badge 1', 'We beat any written quote'),
+            'hero_badge_1' => pw_f('text', 'Badge 1', ''),
             'hero_badge_2' => pw_f('text', 'Badge 2', 'Free hosting for a limited period'),
             'hero_badge_3' => pw_f('text', 'Badge 3', '100% satisfaction or R0'),
             'hero_show_art' => pw_f('checkbox', 'Show the animated dream catcher', true),
@@ -309,28 +309,6 @@ function pw_fields()
         ),
     );
 
-    $quote = array(
-        'quote_enable' => pw_f('checkbox', 'Show this section', true),
-        'quote_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', ''),
-        'quote_ribbon' => pw_f('text', 'Giant moving background text', 'Beat any quote'),
-        'quote_title' => pw_f('text', 'Heading', 'We beat any'),
-        'quote_highlight' => pw_f('text', 'Heading highlight', 'written quote.'),
-        'quote_text' => pw_f('textarea', 'Paragraph', 'Already have a written quote from another company? Send it to us. We will beat it, with the same quality or better.'),
-        'quote_btn_text' => pw_f('text', 'Button text', 'Beat my quote'),
-        'quote_btn_link' => pw_f('text', 'Button link', '#contact'),
-    );
-    $guar = array(
-        array('spark', 'Any application, any requirement', 'If your business needs it built, we can build it, whatever the brief.'),
-        array('heart', '100% satisfaction guaranteed', 'Not happy with the work? The charge is R0. Simple as that.'),
-    );
-    foreach ($guar as $i => $g) {
-        $n = $i + 1;
-        $quote["guar_{$n}_icon"] = pw_f('select', "Guarantee {$n}: icon", $g[0], array('choices' => $icons));
-        $quote["guar_{$n}_title"] = pw_f('text', "Guarantee {$n}: title", $g[1]);
-        $quote["guar_{$n}_text"] = pw_f('textarea', "Guarantee {$n}: text", $g[2]);
-    }
-    $fields['pw_quote'] = array('title' => 'Section: Beat any quote', 'fields' => $quote);
-
     $process = array(
         'process_enable' => pw_f('checkbox', 'Show this section', true),
         'process_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'Process'),
@@ -358,7 +336,7 @@ function pw_fields()
         'faq_text' => pw_f('textarea', 'Paragraph', 'Still wondering about something? Ask us anything, we are happy to help.'),
     );
     $faqs = array(
-        array('How much does web design in Pretoria cost?', 'Every project is different, so we quote on exactly what you need. Send us your brief and we will give you a clear written quote. If you already have a written quote from another company, we will beat it.'),
+        array('How much does web design in Pretoria cost?', 'Every project is different, so we quote on exactly what you need. Send us your brief and we will give you a clear written quote.'),
         array('How long does it take to build a website?', 'A landing page can be ready in days and a full business website usually takes a few weeks. Apps and custom software depend on the scope, and we always give you a timeline upfront.'),
         array('Can you register my business, domain and payment gateway?', 'Yes. We handle business registration, domain registration and payment gateway account registration for you, so you can start trading online without the admin headache.'),
         array('Is the hosting and maintenance really free?', 'Yes, hosting and maintenance are free for a limited period after your website launches. We explain the exact period in your quote, with no hidden costs.'),
@@ -382,7 +360,7 @@ function pw_fields()
             'contact_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'Contact'),
             'contact_eyebrow' => pw_f('text', 'Small label', 'Get in touch'),
             'contact_title' => pw_f('text', 'Heading', 'Let us catch your dream'),
-            'contact_text' => pw_f('textarea', 'Paragraph', 'Tell us what you need. We reply quickly with a clear plan and a written quote that beats any other.'),
+            'contact_text' => pw_f('textarea', 'Paragraph', 'Tell us what you need. We reply quickly with a clear plan and a clear written quote.'),
             'contact_email' => pw_f('email', 'Email address', 'hello@passiveweb.co.za'),
             'contact_phone' => pw_f('text', 'Phone number (empty hides it)', ''),
             'contact_whatsapp' => pw_f('text', 'WhatsApp number in international format, for example 27821234567 (empty hides it)', ''),

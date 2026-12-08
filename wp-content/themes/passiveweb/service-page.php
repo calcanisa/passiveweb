@@ -175,9 +175,6 @@ get_header();
 <?php endif; ?>
 
 <?php
-if (pw_on('sp_show_quote') && pw_section_enabled('quote')) {
-    get_template_part('template-parts/section', 'quote');
-}
 if (pw_on('sp_show_process') && pw_section_enabled('process')) {
     get_template_part('template-parts/section', 'process');
 }

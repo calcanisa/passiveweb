@@ -18,12 +18,12 @@ function pwc_option_fields()
                 'label_company' => array('text', 'Company label', 'Company'),
                 'label_service' => array('text', 'Service label', 'What do you need?'),
                 'label_message' => array('text', 'Message label', 'Tell us about it'),
-                'placeholder_message' => array('text', 'Message placeholder', 'Your idea, your goals, and any written quote you want us to beat.'),
-                'service_options' => array('textarea', 'Service options (one per line)', "A complete project\nWeb design\nWeb development\nSoftware development\nMobile application\nDigital marketing\nHosting and maintenance\nCyber security\nAI training\nBusiness, domain and payment gateway registration\nBeat my written quote\nSomething else"),
+                'placeholder_message' => array('text', 'Message placeholder', 'Your idea, your goals, and anything else we should know.'),
+                'service_options' => array('textarea', 'Service options (one per line)', "A complete project\nWeb design\nWeb development\nSoftware development\nMobile application\nDigital marketing\nHosting and maintenance\nCyber security\nAI training\nBusiness, domain and payment gateway registration\nSomething else"),
                 'show_required' => array('checkbox', 'Show a required marker next to required labels (on the same line)', true),
                 'button_text' => array('text', 'Button text', 'Get my quote'),
                 'button_sending' => array('text', 'Button text while sending', 'Sending'),
-                'msg_success' => array('textarea', 'Success message', 'Thank you! Your request is in. We will be in touch shortly with a plan and a quote that beats any other.'),
+                'msg_success' => array('textarea', 'Success message', 'Thank you! Your request is in. We will be in touch shortly with a plan and a clear written quote.'),
                 'msg_error' => array('text', 'General error message', 'Something went wrong. Please try again or email us directly.'),
                 'msg_required' => array('text', 'Required field message', 'Please fill in this field.'),
                 'msg_email' => array('text', 'Invalid email message', 'Please enter a valid email address.'),
@@ -40,7 +40,7 @@ function pwc_option_fields()
                 'seo_enable' => array('checkbox', 'Output SEO tags and structured data', true),
                 'seo_defer' => array('checkbox', 'Let an active SEO plugin handle titles and descriptions', true),
                 'seo_title' => array('text', 'Home page search title', 'Web Design Pretoria | Web Development and AI Engineers | Passive Web'),
-                'seo_description' => array('textarea', 'Home page search description', 'Passive Web is a web design and development company in Pretoria. Websites, apps, software, SEO, hosting and cyber security built by AI engineers. We beat any written quote.'),
+                'seo_description' => array('textarea', 'Home page search description', 'Passive Web is a web design and development company in Pretoria. Websites, apps, software, SEO, hosting and cyber security built by AI engineers.'),
                 'seo_image' => array('image', 'Social sharing image (1200 x 630)', ''),
                 'biz_type' => array('select', 'Business type', 'ProfessionalService', array(
                     'ProfessionalService' => 'Professional Service',
@@ -124,3 +124,51 @@ function pwc_recipient()
     }
     return $email;
 }
+
+function pwc_strip_quote_offer($text)
+{
+    $sentences = preg_split('/(?<=[.!?])\s+/', trim($text));
+    $keep = array();
+    foreach ($sentences as $sentence) {
+        if (preg_match('/\bbeat/i', $sentence) && preg_match('/\bquote/i', $sentence)) {
+            continue;
+        }
+        $keep[] = $sentence;
+    }
+    return trim(implode(' ', $keep));
+}
+
+function pwc_migrate_options()
+{
+    if ('2' === get_option('pwc_options_version')) {
+        return;
+    }
+    $saved = get_option('pwc_options', array());
+    if (is_array($saved) && !empty($saved)) {
+        $changed = false;
+        foreach ($saved as $key => $value) {
+            if (!is_string($value) || !preg_match('/\bbeat/i', $value) || !preg_match('/\bquote/i', $value)) {
+                continue;
+            }
+            if ('service_options' === $key) {
+                $lines = array_filter(preg_split('/\r\n|\r|\n/', $value), function ($line) {
+                    return !(preg_match('/\bbeat/i', $line) && preg_match('/\bquote/i', $line));
+                });
+                $clean = implode("\n", $lines);
+            } else {
+                $clean = pwc_strip_quote_offer($value);
+            }
+            if ('' === $clean) {
+                unset($saved[$key]);
+            } else {
+                $saved[$key] = $clean;
+            }
+            $changed = true;
+        }
+        if ($changed) {
+            update_option('pwc_options', $saved);
+        }
+    }
+    update_option('pwc_options_version', '2', true);
+}
+add_action('init', 'pwc_migrate_options', 1);

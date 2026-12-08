@@ -17,7 +17,7 @@ function pw_service_page_config()
             'icon' => 'mobile',
             'card_text' => 'Android and iOS apps designed, built and launched to the app stores.',
             'seo_title' => 'Mobile App Development Pretoria | Android and iOS | Passive Web',
-            'seo_desc' => 'Mobile app developers in Pretoria. We design, build and launch Android and iOS apps for businesses and startups, then market them. We beat any written quote.',
+            'seo_desc' => 'Mobile app developers in Pretoria. We design, build and launch Android and iOS apps for businesses and startups, then market them. 100% satisfaction or R0.',
             'hero_eyebrow' => 'Pretoria · Android · iOS',
             'hero_kicker' => 'Mobile app development in Pretoria',
             'hero_title' => 'Your app idea,',
@@ -25,7 +25,7 @@ function pw_service_page_config()
             'hero_text' => 'We are app developers in Pretoria who design, build and launch Android and iOS apps for businesses, startups and entrepreneurs. One team takes your idea from the first sketch to the app stores, then helps you get downloads.',
             'hero_btn1_text' => 'Start my app',
             'hero_btn2_text' => 'What we build',
-            'badges' => array('Android and iOS from one codebase', 'We beat any written quote', '100% satisfaction or R0'),
+            'badges' => array('Android and iOS from one codebase', '100% satisfaction or R0', ''),
             'intro_eyebrow' => 'App developers in Pretoria',
             'intro_title' => 'Mobile apps that people actually keep on their phones',
             'intro_text' => "A great app is more than a pretty screen. It has to load fast, work on cheap and expensive phones alike, keep data safe and make the next step obvious. That is what we build. Passive Web is a team of developers in Pretoria who design and develop mobile apps for Android and iOS, together with the backend, admin dashboard and website that a real app needs to run.\n\nMost of our apps are built cross platform, so one codebase runs natively on Android and iPhone. You get both platforms for less than the cost of building two separate apps, and every update reaches all your users at the same time. When a project needs fully native code, we build that too.\n\nWe work with Pretoria businesses that want an app for their customers or staff, and with founders who have an idea and need a technical team to make it real. We handle the whole project: planning, design, development, testing, app store submission, hosting and marketing after launch.",
@@ -53,7 +53,7 @@ function pw_service_page_config()
             ),
             'faq_title' => 'Mobile app development in Pretoria, answered',
             'faqs' => array(
-                array('How much does it cost to develop an app in Pretoria?', 'Every app is different, so we quote on exactly what you need. Send us your idea and we will give you a clear written quote. If you already have a written quote from another developer, we will beat it.'),
+                array('How much does it cost to develop an app in Pretoria?', 'Every app is different, so we quote on exactly what you need. Send us your idea and we will give you a clear written quote.'),
                 array('How long does it take to build a mobile app?', 'A simple app can be ready in a few weeks, while larger apps with payments, bookings and dashboards take longer. We give you a timeline upfront and keep you updated at every step.'),
                 array('Do you build apps for both Android and iPhone?', 'Yes. We usually build cross platform, so one codebase runs on Android and iOS. That saves you money and keeps both versions in step with every update.'),
                 array('Can you publish my app to Google Play and the App Store?', 'Yes. We prepare the store listings, submit your app to Google Play and the App Store and handle the review process for you.'),
@@ -61,7 +61,7 @@ function pw_service_page_config()
                 array('Do you only work with clients in Pretoria?', 'We are based in Pretoria and work with clients in Centurion, Midrand, Johannesburg, across Gauteng, all over South Africa and beyond.'),
             ),
             'contact_title' => 'Tell us about your app idea',
-            'contact_text' => 'Share your idea and we will reply with a clear plan and a written quote that beats any other.',
+            'contact_text' => 'Share your idea and we will reply with a clear plan and a clear written quote.',
         ),
         'ai' => array(
             'slug' => 'ai-training-pretoria',
@@ -200,7 +200,6 @@ function pw_service_page_sections()
         'panel' => 'pw_sp_panel',
         'description' => 'Settings shared by every service page. Each service page is a normal WordPress page, so it appears in your sitemap and can be linked anywhere.',
         'fields' => array(
-            'sp_show_quote' => pw_f('checkbox', 'Show the Beat any quote section on service pages', true),
             'sp_show_process' => pw_f('checkbox', 'Show the Process section on service pages', true),
             'sp_related_enable' => pw_f('checkbox', 'Show links to the other services', true),
             'sp_related_eyebrow' => pw_f('text', 'Other services: small label', 'More from Passive Web'),
@@ -405,9 +404,6 @@ function pw_local_anchors()
     $anchors = array('home', 'intro', 'features', 'why', 'contact');
     if (!empty(pw_service_faqs($key))) {
         $anchors[] = 'faq';
-    }
-    if (pw_on('sp_show_quote') && pw_section_enabled('quote')) {
-        $anchors[] = 'quote';
     }
     if (pw_on('sp_show_process') && pw_section_enabled('process')) {
         $anchors[] = 'process';

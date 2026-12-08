@@ -135,3 +135,53 @@ function pw_fallback_icons()
     echo '<link rel="apple-touch-icon" href="' . esc_url(PW_URI . '/assets/img/apple-touch-icon.png') . '">' . "\n";
 }
 add_action('wp_head', 'pw_fallback_icons', 2);
+
+function pw_strip_quote_offer($text)
+{
+    $sentences = preg_split('/(?<=[.!?])\s+/', trim($text));
+    $keep = array();
+    foreach ($sentences as $sentence) {
+        if (preg_match('/\bbeat/i', $sentence) && preg_match('/\bquote/i', $sentence)) {
+            continue;
+        }
+        $keep[] = $sentence;
+    }
+    return trim(implode(' ', $keep));
+}
+
+function pw_migrate_content()
+{
+    if ('2' === get_option('pw_content_version')) {
+        return;
+    }
+    $mods = get_theme_mods();
+    if (is_array($mods)) {
+        foreach ($mods as $key => $value) {
+            if (!is_string($key)) {
+                continue;
+            }
+            if ('sp_show_quote' === $key || 0 === strpos($key, 'quote_') || 0 === strpos($key, 'guar_')) {
+                remove_theme_mod($key);
+                continue;
+            }
+            if ('section_order' === $key && is_string($value)) {
+                $ids = array_filter(array_map('trim', explode(',', $value)), function ($id) {
+                    return '' !== $id && 'quote' !== strtolower($id);
+                });
+                set_theme_mod($key, implode(',', $ids));
+                continue;
+            }
+            if (!is_string($value) || !preg_match('/\bbeat/i', $value) || !preg_match('/\bquote/i', $value)) {
+                continue;
+            }
+            $clean = pw_strip_quote_offer($value);
+            if ('' === $clean) {
+                remove_theme_mod($key);
+            } else {
+                set_theme_mod($key, $clean);
+            }
+        }
+    }
+    update_option('pw_content_version', '2', true);
+}
+add_action('init', 'pw_migrate_content', 1);
