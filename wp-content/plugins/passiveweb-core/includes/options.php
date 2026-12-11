@@ -19,7 +19,7 @@ function pwc_option_fields()
                 'label_service' => array('text', 'Service label', 'What do you need?'),
                 'label_message' => array('text', 'Message label', 'Tell us about it'),
                 'placeholder_message' => array('text', 'Message placeholder', 'Your idea, your goals, and anything else we should know.'),
-                'service_options' => array('textarea', 'Service options (one per line)', "A complete project\nWeb design\nWeb development\nSoftware development\nMobile application\nDigital marketing\nHosting and maintenance\nCyber security\nAI training\nBusiness, domain and payment gateway registration\nSomething else"),
+                'service_options' => array('textarea', 'Service options (one per line)', "A complete project\nWeb design\nWeb development\nSoftware development\nMobile application\nDigital marketing\nHosting and maintenance\nCyber security\nAI training\nAI integration and automation\nBusiness, domain and payment gateway registration\nSomething else"),
                 'show_required' => array('checkbox', 'Show a required marker next to required labels (on the same line)', true),
                 'button_text' => array('text', 'Button text', 'Get my quote'),
                 'button_sending' => array('text', 'Button text while sending', 'Sending'),
@@ -40,7 +40,7 @@ function pwc_option_fields()
                 'seo_enable' => array('checkbox', 'Output SEO tags and structured data', true),
                 'seo_defer' => array('checkbox', 'Let an active SEO plugin handle titles and descriptions', true),
                 'seo_title' => array('text', 'Home page search title', 'Web Design Pretoria | Web Development and AI Engineers | Passive Web'),
-                'seo_description' => array('textarea', 'Home page search description', 'Passive Web is a web design and development company in Pretoria. Websites, apps, software, SEO, hosting and cyber security built by AI engineers.'),
+                'seo_description' => array('textarea', 'Home page search description', 'Passive Web is a web design and development company in Pretoria. Websites, apps, software, AI integration, automation and AI agents built by AI engineers.'),
                 'seo_image' => array('image', 'Social sharing image (1200 x 630)', ''),
                 'biz_type' => array('select', 'Business type', 'ProfessionalService', array(
                     'ProfessionalService' => 'Professional Service',
@@ -140,7 +140,7 @@ function pwc_strip_quote_offer($text)
 
 function pwc_migrate_options()
 {
-    if ('2' === get_option('pwc_options_version')) {
+    if (version_compare((string) get_option('pwc_options_version', '0'), '2', '>=')) {
         return;
     }
     $saved = get_option('pwc_options', array());
@@ -172,3 +172,40 @@ function pwc_migrate_options()
     update_option('pwc_options_version', '2', true);
 }
 add_action('init', 'pwc_migrate_options', 1);
+
+function pwc_migrate_ai_automation()
+{
+    if (version_compare((string) get_option('pwc_options_version', '0'), '3', '>=')) {
+        return;
+    }
+    $saved = get_option('pwc_options', array());
+    if (is_array($saved) && !empty($saved)) {
+        $changed = false;
+        if (isset($saved['service_options']) && is_string($saved['service_options']) && !preg_match('/automation/i', $saved['service_options'])) {
+            $lines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $saved['service_options'])), 'strlen'));
+            $position = count($lines);
+            foreach ($lines as $index => $line) {
+                if (0 === strcasecmp($line, 'AI training')) {
+                    $position = $index + 1;
+                    break;
+                }
+                if (0 === strcasecmp($line, 'Something else')) {
+                    $position = $index;
+                }
+            }
+            array_splice($lines, $position, 0, array('AI integration and automation'));
+            $saved['service_options'] = implode("\n", $lines);
+            $changed = true;
+        }
+        $old_description = 'Passive Web is a web design and development company in Pretoria. Websites, apps, software, SEO, hosting and cyber security built by AI engineers.';
+        if (isset($saved['seo_description']) && $old_description === trim((string) $saved['seo_description'])) {
+            unset($saved['seo_description']);
+            $changed = true;
+        }
+        if ($changed) {
+            update_option('pwc_options', $saved);
+        }
+    }
+    update_option('pwc_options_version', '3', true);
+}
+add_action('init', 'pwc_migrate_ai_automation', 2);

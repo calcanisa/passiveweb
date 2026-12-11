@@ -151,7 +151,7 @@ function pw_strip_quote_offer($text)
 
 function pw_migrate_content()
 {
-    if ('2' === get_option('pw_content_version')) {
+    if (version_compare((string) get_option('pw_content_version', '0'), '2', '>=')) {
         return;
     }
     $mods = get_theme_mods();
@@ -185,3 +185,131 @@ function pw_migrate_content()
     update_option('pw_content_version', '2', true);
 }
 add_action('init', 'pw_migrate_content', 1);
+
+function pw_saved_mod_exists($key)
+{
+    $mods = get_theme_mods();
+    return is_array($mods) && array_key_exists($key, $mods);
+}
+
+function pw_insert_lines($key, $lines, $after)
+{
+    if (!pw_saved_mod_exists($key)) {
+        return;
+    }
+    $current = preg_split('/\r\n|\r|\n/', trim((string) get_theme_mod($key, '')));
+    $current = array_values(array_filter(array_map('trim', $current), 'strlen'));
+    $lower = array_map('strtolower', $current);
+    $missing = array();
+    foreach ($lines as $line) {
+        if (!in_array(strtolower($line), $lower, true)) {
+            $missing[] = $line;
+        }
+    }
+    if (empty($missing)) {
+        return;
+    }
+    $position = count($current);
+    foreach ($lower as $index => $line) {
+        if (strtolower($after) === $line) {
+            $position = $index + 1;
+            break;
+        }
+    }
+    array_splice($current, $position, 0, $missing);
+    set_theme_mod($key, implode("\n", $current));
+}
+
+function pw_migrate_ai_automation()
+{
+    if (version_compare((string) get_option('pw_content_version', '0'), '3', '>=')) {
+        return;
+    }
+
+    pw_insert_lines('marquee_items', array('AI Integration', 'Automation', 'AI Agent Development'), 'AI Training');
+
+    if (pw_saved_mod_exists('hero_rotating')) {
+        $words = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) get_theme_mod('hero_rotating', ''))), 'strlen'));
+        $has = false;
+        foreach ($words as $word) {
+            if (false !== stripos($word, 'AI agent')) {
+                $has = true;
+                break;
+            }
+        }
+        if (!$has) {
+            $position = count($words);
+            foreach ($words as $index => $word) {
+                if (0 === stripos($word, 'anything')) {
+                    $position = $index;
+                    break;
+                }
+            }
+            array_splice($words, $position, 0, array('AI agents'));
+            set_theme_mod('hero_rotating', implode("\n", $words));
+        }
+    }
+
+    if (pw_saved_mod_exists('svc_9_title') && !pw_saved_mod_exists('svc_9_page')) {
+        $previous = array('enable' => false, 'icon' => 'spark', 'text' => '', 'tags' => '', 'page' => '', 'more' => 'Learn more');
+        foreach ($previous as $field => $value) {
+            if (!pw_saved_mod_exists("svc_9_{$field}")) {
+                set_theme_mod("svc_9_{$field}", $value);
+            }
+        }
+    }
+
+    $slot = 0;
+    for ($n = 1; $n <= 9; $n++) {
+        if ('automation' === pw_mod("svc_{$n}_page") && '' !== pw_text("svc_{$n}_title")) {
+            $slot = $n;
+            if (!pw_saved_mod_exists("svc_{$n}_title") && !pw_on("svc_{$n}_enable")) {
+                set_theme_mod("svc_{$n}_enable", true);
+            }
+            break;
+        }
+    }
+    if (!$slot) {
+        for ($n = 1; $n <= 9; $n++) {
+            if ('' === pw_text("svc_{$n}_title")) {
+                set_theme_mod("svc_{$n}_enable", true);
+                set_theme_mod("svc_{$n}_icon", 'zap');
+                set_theme_mod("svc_{$n}_title", 'AI Integration and Automation');
+                set_theme_mod("svc_{$n}_text", 'AI integrations, business automation and custom AI agents that answer customers, process documents and take repetitive work off your team.');
+                set_theme_mod("svc_{$n}_tags", 'AI integration, Automation, AI agents');
+                set_theme_mod("svc_{$n}_page", 'automation');
+                set_theme_mod("svc_{$n}_more", 'AI integration and automation in Pretoria');
+                break;
+            }
+        }
+    }
+
+    if (pw_saved_mod_exists('faq_7_q') && !pw_saved_mod_exists('faq_7_a')) {
+        set_theme_mod('faq_7_a', '');
+    }
+
+    $has_faq = false;
+    for ($n = 1; $n <= 8; $n++) {
+        if (false !== stripos(pw_text("faq_{$n}_q"), 'AI agent')) {
+            $has_faq = true;
+            break;
+        }
+    }
+    if (!$has_faq) {
+        for ($n = 1; $n <= 8; $n++) {
+            if ('' === pw_text("faq_{$n}_q")) {
+                set_theme_mod("faq_{$n}_q", 'Do you build AI agents and automations?');
+                set_theme_mod("faq_{$n}_a", 'Yes. We integrate AI into the systems you already use, automate repetitive work and develop custom AI agents that answer customers, process documents and complete tasks for your team.');
+                break;
+            }
+        }
+    }
+
+    $old_footer = 'Web design, web development, software, mobile apps, digital marketing, hosting and cyber security by AI engineers in Pretoria, South Africa.';
+    if (pw_saved_mod_exists('footer_text') && $old_footer === trim((string) get_theme_mod('footer_text', ''))) {
+        remove_theme_mod('footer_text');
+    }
+
+    update_option('pw_content_version', '3', true);
+}
+add_action('init', 'pw_migrate_ai_automation', 2);

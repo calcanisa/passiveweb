@@ -87,7 +87,7 @@ function pw_fields()
         'fields' => array(
             'section_order' => pw_f('text', 'Section order', implode(',', pw_section_ids()), array('description' => 'Comma separated, the hero always comes first. Available: about, services, work, ai, included, training, process, faq, contact')),
             'marquee_enable' => pw_f('checkbox', 'Show the moving services ribbon under the hero', true),
-            'marquee_items' => pw_f('textarea', 'Ribbon items (one per line)', "Web Design Pretoria\nWeb Development\nSoftware Development\nMobile Applications\nDigital Marketing\nHosting and Maintenance\nCyber Security\nAI Training"),
+            'marquee_items' => pw_f('textarea', 'Ribbon items (one per line)', "Web Design Pretoria\nWeb Development\nSoftware Development\nMobile Applications\nDigital Marketing\nHosting and Maintenance\nCyber Security\nAI Training\nAI Integration\nAutomation\nAI Agent Development"),
         ),
     );
 
@@ -135,7 +135,7 @@ function pw_fields()
             'hero_title' => pw_f('text', 'Heading line 2', 'We are'),
             'hero_highlight' => pw_f('text', 'Heading line 3 (gradient)', 'Dream Catchers'),
             'hero_build_prefix' => pw_f('text', 'Text before the rotating words', 'We build'),
-            'hero_rotating' => pw_f('textarea', 'Rotating words (one per line)', "online businesses\npersonal websites\nlanding pages\nbusiness websites\nmobile apps\ncustom software\nanything you dream of"),
+            'hero_rotating' => pw_f('textarea', 'Rotating words (one per line)', "online businesses\npersonal websites\nlanding pages\nbusiness websites\nmobile apps\ncustom software\nAI agents\nanything you dream of"),
             'hero_text' => pw_f('textarea', 'Intro paragraph', 'Passive Web is a team of AI engineers in Pretoria, South Africa. We design and build websites, apps and software that are fast, secure and made to rank on Google, then we stay with you to help it grow.'),
             'hero_btn1_text' => pw_f('text', 'Main button text', 'Start my project'),
             'hero_btn1_link' => pw_f('text', 'Main button link', '#contact'),
@@ -203,9 +203,9 @@ function pw_fields()
         array('server', 'Hosting and Maintenance', 'Fast managed hosting with backups, updates and monitoring, so your website stays online and up to date.', 'Managed hosting, Backups, Updates'),
         array('shield', 'Cyber Security', 'Security audits, hardening, SSL, firewalls and malware protection. We think like attackers so you do not have to.', 'Audits, Hardening, Protection'),
         array('cpu', '', '', ''),
-        array('spark', '', '', ''),
+        array('zap', 'AI Integration and Automation', 'AI integrations, business automation and custom AI agents that answer customers, process documents and take repetitive work off your team.', 'AI integration, Automation, AI agents'),
     );
-    $svc_pages = array(4 => array('apps', 'Mobile app development in Pretoria'), 6 => array('hosting', 'Web hosting in Pretoria'));
+    $svc_pages = array(4 => array('apps', 'Mobile app development in Pretoria'), 6 => array('hosting', 'Web hosting in Pretoria'), 9 => array('automation', 'AI integration and automation in Pretoria'));
     $page_choices = pw_service_choices();
     foreach ($svc as $i => $s) {
         $n = $i + 1;
@@ -342,7 +342,7 @@ function pw_fields()
         array('Is the hosting and maintenance really free?', 'Yes, hosting and maintenance are free for a limited period after your website launches. We explain the exact period in your quote, with no hidden costs.'),
         array('Do you only work with clients in Pretoria?', 'We are based in Pretoria and work with clients in Centurion, Midrand, Johannesburg, across Gauteng, all over South Africa and beyond.'),
         array('Do you offer AI training for businesses?', 'Yes. We train business owners, teams and individuals to use AI tools to save time, create content and grow their business, safely and practically.'),
-        array('', ''),
+        array('Do you build AI agents and automations?', 'Yes. We integrate AI into the systems you already use, automate repetitive work and develop custom AI agents that answer customers, process documents and complete tasks for your team.'),
         array('', ''),
     );
     foreach ($faqs as $i => $q) {
@@ -379,7 +379,7 @@ function pw_fields()
         'title' => 'Footer',
         'fields' => array(
             'footer_big' => pw_f('text', 'Giant footer words', 'Dream Catchers'),
-            'footer_text' => pw_f('textarea', 'Footer text', 'Web design, web development, software, mobile apps, digital marketing, hosting and cyber security by AI engineers in Pretoria, South Africa.'),
+            'footer_text' => pw_f('textarea', 'Footer text', 'Web design, web development, software, mobile apps, AI integration, automation, AI agent development, digital marketing, hosting and cyber security by AI engineers in Pretoria, South Africa.'),
             'footer_services_title' => pw_f('text', 'Services list heading (empty hides the list)', 'Services'),
             'footer_home_service' => pw_f('text', 'Services list: home page link text', 'Web design Pretoria'),
             'footer_copyright' => pw_f('text', 'Copyright line ({year} becomes the current year)', '© {year} Passive Web (Pty) Ltd. All rights reserved.'),

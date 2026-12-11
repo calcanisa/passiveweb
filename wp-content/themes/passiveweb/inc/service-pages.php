@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('PW_SERVICE_PAGES_VERSION', '1');
+define('PW_SERVICE_PAGES_VERSION', '2');
 
 function pw_service_page_config()
 {
@@ -117,6 +117,61 @@ function pw_service_page_config()
             ),
             'contact_title' => 'Book your AI training',
             'contact_text' => 'Tell us who needs training and what you want to achieve. We will reply with a plan and a clear written quote.',
+        ),
+        'automation' => array(
+            'slug' => 'ai-integration-automation-pretoria',
+            'page_title' => 'AI Integration and Automation Pretoria',
+            'section_title' => 'Service page: AI integration and automation',
+            'choice' => 'AI integration and automation page',
+            'menu_label' => 'AI integration and automation',
+            'icon' => 'zap',
+            'card_text' => 'AI agents, business automation and AI integrations built into the systems you already use.',
+            'seo_title' => 'AI Integration and Automation Pretoria | AI Agent Development',
+            'seo_desc' => 'AI integration, business automation and AI agent development in Pretoria. We connect AI to your systems and build agents that save your team hours.',
+            'hero_eyebrow' => 'Pretoria · AI agents · Automation',
+            'hero_kicker' => 'AI integration and automation in Pretoria',
+            'hero_title' => 'Let AI handle',
+            'hero_highlight' => 'the busy work',
+            'hero_text' => 'We are AI engineers in Pretoria who integrate AI into the tools your business already uses, automate repetitive work and develop custom AI agents that answer customers, process documents and keep your team moving. Built securely, tested on real work and handed over once everything works.',
+            'hero_btn1_text' => 'Automate my business',
+            'hero_btn2_text' => 'What we build',
+            'badges' => array('Custom AI agent development', 'Works with your existing systems', '100% satisfaction or R0'),
+            'intro_eyebrow' => 'AI engineers in Pretoria',
+            'intro_title' => 'AI that works inside your business, not just in a chat window',
+            'intro_text' => "Most businesses have tried an AI chat tool. Far fewer have AI connected to the systems they run on every day, and that is where the real savings are. Passive Web designs and builds AI integrations and automations that plug into your website, email, CRM, accounting, spreadsheets and custom software, so work that used to take hours happens on its own.\n\nWe also do AI agent development. An AI agent understands a goal, uses your tools and data, and completes the task from start to finish. Agents can answer customer questions on your website and WhatsApp, qualify and route new leads, read invoices and documents, draft replies and reports, and update records across your systems, with a person approving the steps that matter.\n\nWe build software and AI systems every day, so security comes first. Your data stays under your control, every agent can only see and do what its job needs, every action is logged and everything is tested on real work before it goes live. When your team needs to learn the new tools, our AI training gets them up to speed.",
+            'feat_eyebrow' => 'What we build',
+            'feat_title' => 'AI integration, automation and AI agent development',
+            'feat_text' => 'Pick one task to automate or hand us a whole process. Either way it gets built properly.',
+            'features' => array(
+                array('cpu', 'AI agent development', 'Custom AI agents that use your tools and data to complete tasks on their own, with a person in the loop where it matters.', 'AI agents, Assistants, Workflows'),
+                array('layers', 'AI integration', 'We connect AI to your website, CRM, email, accounting and custom software through secure APIs.', 'APIs, CRM, Custom software'),
+                array('zap', 'Business automation', 'Repetitive admin automated from end to end, from quotes and invoices to follow ups, reminders and reports.', 'Workflows, Admin, Reports'),
+                array('chat', 'AI chatbots and assistants', 'Website and WhatsApp assistants trained on your business that answer customers and capture leads around the clock.', 'Chatbots, WhatsApp, Lead capture'),
+                array('search', 'Document and data processing', 'AI that reads invoices, forms, emails and contracts, pulls out the details and puts them where they belong.', 'Documents, Data entry, Summaries'),
+                array('shield', 'Secure and private AI', 'Agents limited to the data and actions they need, with logging, approvals and your data kept under your control.', 'Security, Privacy, Access control'),
+            ),
+            'why_eyebrow' => 'Why Passive Web',
+            'why_title' => 'Why Pretoria businesses choose us for AI automation',
+            'why_text' => 'Real AI engineering, built around how your business actually works.',
+            'why' => array(
+                array('cpu', 'Built by AI engineers', 'We build software and AI systems every day, so we know what works in a real business.'),
+                array('target', 'Built around your process', 'We map how your business works first, then automate what saves the most time.'),
+                array('shield', 'Secure by design', 'We think like attackers, so your agents and integrations cannot be turned against you.'),
+                array('layers', 'Works with what you have', 'We integrate with your existing systems instead of making you start over.'),
+                array('check', 'Handed over when it works', 'We test every automation on real work and only hand it over once it runs perfectly.'),
+                array('heart', '100% satisfaction or R0', 'Not happy with the work? The charge is R0. Simple as that.'),
+            ),
+            'faq_title' => 'AI integration and automation in Pretoria, answered',
+            'faqs' => array(
+                array('What is an AI agent?', 'An AI agent is software that understands a goal and completes the steps to reach it, using your tools and data. Unlike a simple chatbot, it can look things up, update records, send messages and hand over to a person when needed.'),
+                array('What can you automate in my business?', 'Most repetitive work that follows clear steps: answering common questions, capturing and following up leads, quotes and invoices, data entry, document processing, reports and reminders. We start by finding the tasks that will save you the most time.'),
+                array('Can AI work with the software we already use?', 'Usually, yes. We integrate AI with websites, email, CRMs, accounting packages, spreadsheets and custom systems through their APIs. If a system has no API, we find the safest way to connect it.'),
+                array('Is our business data safe?', 'Yes. Security comes first in everything we build. Agents only get access to the data and actions they need, every action is logged, sensitive steps need approval and your data stays under your control.'),
+                array('How much does AI integration and automation cost?', 'Every project is different, so we quote on exactly what you need. Tell us what you want to automate and we will reply with a plan and a clear written quote.'),
+                array('Do you only work with businesses in Pretoria?', 'We are based in Pretoria and work with businesses in Centurion, Midrand, Johannesburg, across Gauteng, all over South Africa and beyond.'),
+            ),
+            'contact_title' => 'Tell us what you want to automate',
+            'contact_text' => 'Describe the work that eats up your time and we will reply with a clear plan and a clear written quote.',
         ),
         'hosting' => array(
             'slug' => 'web-hosting-pretoria',
