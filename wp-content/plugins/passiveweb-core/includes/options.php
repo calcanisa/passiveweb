@@ -39,8 +39,8 @@ function pwc_option_fields()
             'fields' => array(
                 'seo_enable' => array('checkbox', 'Output SEO tags and structured data', true),
                 'seo_defer' => array('checkbox', 'Let an active SEO plugin handle titles and descriptions', true),
-                'seo_title' => array('text', 'Home page search title', 'Web Design Pretoria | Web Development and AI Engineers | Passive Web'),
-                'seo_description' => array('textarea', 'Home page search description', 'Passive Web is a web design and development company in Pretoria. Websites, apps, software, AI integration, automation and AI agents built by AI engineers.'),
+                'seo_title' => array('text', 'Home page search title', 'AI Engineers in Pretoria | Web, Apps, AI and Security'),
+                'seo_description' => array('textarea', 'Home page search description', 'Passive Web is a team of AI engineers in Pretoria building websites, mobile apps, AI agents, automation and cyber security. We handle everything for you.'),
                 'seo_image' => array('image', 'Social sharing image (1200 x 630)', ''),
                 'biz_type' => array('select', 'Business type', 'ProfessionalService', array(
                     'ProfessionalService' => 'Professional Service',
@@ -244,3 +244,27 @@ function pwc_migrate_ai_development()
     update_option('pwc_options_version', '4', true);
 }
 add_action('init', 'pwc_migrate_ai_development', 3);
+
+function pwc_migrate_home_seo()
+{
+    if (version_compare((string) get_option('pwc_options_version', '0'), '5', '>=')) {
+        return;
+    }
+    $saved = get_option('pwc_options', array());
+    if (is_array($saved)) {
+        $changed = false;
+        if (isset($saved['seo_title']) && false !== stripos((string) $saved['seo_title'], 'web design')) {
+            unset($saved['seo_title']);
+            $changed = true;
+        }
+        if (isset($saved['seo_description']) && false !== stripos((string) $saved['seo_description'], 'web design and development company')) {
+            unset($saved['seo_description']);
+            $changed = true;
+        }
+        if ($changed) {
+            update_option('pwc_options', $saved);
+        }
+    }
+    update_option('pwc_options_version', '5', true);
+}
+add_action('init', 'pwc_migrate_home_seo', 4);
