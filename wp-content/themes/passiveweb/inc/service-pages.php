@@ -598,6 +598,7 @@ function pw_ensure_service_pages()
     if (PW_SERVICE_PAGES_VERSION === get_option('pw_service_pages_version')) {
         return;
     }
+    $complete = true;
     foreach (pw_service_page_config() as $key => $cfg) {
         if (pw_service_page_id($key)) {
             continue;
@@ -606,6 +607,8 @@ function pw_ensure_service_pages()
         if ($existing instanceof WP_Post) {
             if ('publish' === $existing->post_status) {
                 set_theme_mod(pw_sp_key($key, 'page'), (int) $existing->ID);
+            } else {
+                $complete = false;
             }
             continue;
         }
@@ -621,9 +624,13 @@ function pw_ensure_service_pages()
         ), true);
         if (!is_wp_error($id) && $id) {
             set_theme_mod(pw_sp_key($key, 'page'), (int) $id);
+        } else {
+            $complete = false;
         }
     }
-    update_option('pw_service_pages_version', PW_SERVICE_PAGES_VERSION, false);
+    if ($complete) {
+        update_option('pw_service_pages_version', PW_SERVICE_PAGES_VERSION, false);
+    }
 }
 add_action('admin_init', 'pw_ensure_service_pages');
 add_action('after_switch_theme', 'pw_ensure_service_pages');
