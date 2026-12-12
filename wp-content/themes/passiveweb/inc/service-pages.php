@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('PW_SERVICE_PAGES_VERSION', '2');
+define('PW_SERVICE_PAGES_VERSION', '3');
 
 function pw_service_page_config()
 {
@@ -117,6 +117,63 @@ function pw_service_page_config()
             ),
             'contact_title' => 'Book your AI training',
             'contact_text' => 'Tell us who needs training and what you want to achieve. We will reply with a plan and a clear written quote.',
+        ),
+        'development' => array(
+            'slug' => 'ai-development-pretoria',
+            'page_title' => 'AI Development Pretoria',
+            'section_title' => 'Service page: AI development',
+            'choice' => 'AI development page',
+            'menu_label' => 'AI development',
+            'icon' => 'cpu',
+            'card_text' => 'AI agents, custom AI applications, API development, web applications and advanced Rust applications.',
+            'seo_title' => 'AI Development Pretoria | AI Agents, APIs and Rust Apps',
+            'seo_desc' => 'AI development in Pretoria: AI agent development, API development, web application development and advanced Rust applications, built securely by AI engineers.',
+            'hero_eyebrow' => 'Pretoria · AI agents · APIs · Rust',
+            'hero_kicker' => 'AI development in Pretoria',
+            'hero_title' => 'Software that',
+            'hero_highlight' => 'works for you',
+            'hero_text' => 'We are AI engineers in Pretoria who develop custom AI applications, AI agents, APIs and web applications, and build advanced Rust applications where speed and safety matter most. You tell us what you need. We plan it, build it, secure it and hand it over once everything works.',
+            'hero_btn1_text' => 'Start my AI project',
+            'hero_btn2_text' => 'What we build',
+            'badges' => array('AI agent development', 'APIs and Rust applications', '100% satisfaction or R0'),
+            'intro_eyebrow' => 'AI engineers in Pretoria',
+            'intro_title' => 'AI development, from the first idea to a system your business runs on',
+            'intro_text' => "AI is only useful when it is built into software that people actually use. Passive Web is a team of AI engineers in Pretoria who develop custom AI applications for businesses: AI agents that complete real tasks, web applications with AI built in, and the APIs that connect everything together. You stay passive. We handle the planning, design, development, security, hosting and support.\n\nOur AI agent development covers agents that understand a goal, use your tools and data, and finish the job, with a person approving the steps that matter. Our API development connects your apps, partners and AI systems through APIs that are documented, versioned and secured from day one. And our web application development turns your processes into fast, secure portals, dashboards and platforms that run in any browser.\n\nWhen performance and reliability matter most, we build advanced Rust applications. Rust gives you the speed of low level code with memory safety built in, which makes it ideal for high traffic APIs, data processing, real time systems and security sensitive software. Whatever we build, we think like attackers, test on real work and only hand it over once it runs perfectly.",
+            'feat_eyebrow' => 'What we build',
+            'feat_title' => 'AI development services',
+            'feat_text' => 'One team for the AI, the APIs, the application and the servers it runs on.',
+            'features' => array(
+                array('cpu', 'AI agent development', 'Custom AI agents that use your tools and data to complete tasks on their own, with approvals where it matters.', 'AI agents, Tool use, Workflows'),
+                array('spark', 'Custom AI applications', 'Software with AI at its core: smart search, document understanding, recommendations, content generation and assistants built around your data.', 'LLMs, RAG, Assistants'),
+                array('server', 'API development', 'Secure, documented APIs that connect your apps, partners and AI systems, built to scale as usage grows.', 'REST APIs, Integrations, Webhooks'),
+                array('code', 'Web application development', 'Portals, dashboards, platforms and SaaS products that run in any browser, with the backend, database and admin tools they need.', 'Web apps, SaaS, Dashboards'),
+                array('rocket', 'Advanced Rust applications', 'High performance Rust for APIs, data processing, real time systems and security sensitive software that must never slow down.', 'Rust, Performance, Memory safety'),
+                array('shield', 'Secure by design', 'Authentication, access control, rate limits, logging and audits built in from the start, not added later.', 'Security, Privacy, Access control'),
+            ),
+            'why_eyebrow' => 'Why Passive Web',
+            'why_title' => 'Why Pretoria businesses choose us for AI development',
+            'why_text' => 'Real engineering, built around your business and handed over only when it works.',
+            'why' => array(
+                array('cpu', 'Built by AI engineers', 'We build AI systems, APIs and applications every day, so we know what holds up in real use.'),
+                array('user', 'You stay passive', 'We handle planning, design, development, hosting and support. You approve the steps that matter.'),
+                array('shield', 'Secure by design', 'We think like attackers, so your data, your users and your systems stay protected.'),
+                array('zap', 'Fast where it counts', 'The right tool for each job, with Rust where speed and reliability matter most.'),
+                array('check', 'Handed over when it works', 'We test on real work and only hand your system over once it runs perfectly.'),
+                array('heart', '100% satisfaction or R0', 'Not happy with the work? The charge is R0. Simple as that.'),
+            ),
+            'faq_title' => 'AI development in Pretoria, answered',
+            'faqs' => array(
+                array('What does AI development include?', 'Everything needed to put AI to work in your business: planning, AI agent development, custom AI applications, the APIs that connect them, the web application your team uses, hosting, security and support.'),
+                array('What is the difference between an AI agent and a chatbot?', 'A chatbot answers questions. An AI agent understands a goal and completes the steps to reach it, using your tools and data. It can look things up, update records, send messages and hand over to a person when needed.'),
+                array('Do you build APIs for existing systems?', 'Yes. We develop new APIs and extend existing ones so your website, apps, partners and AI systems can share data securely. Every API we build is documented, versioned and protected.'),
+                array('Why build an application in Rust?', 'Rust runs at speeds comparable to C and C++ but prevents whole classes of memory bugs that cause crashes and security holes. We use it for high traffic APIs, data processing, real time systems and anything where speed and safety matter most.'),
+                array('Can you build a full web application, not just a website?', 'Yes. We do web application development from start to finish, including portals, dashboards, booking systems and SaaS products, with the backend, database, admin tools and hosting they need.'),
+                array('Is our business data safe?', 'Yes. Security comes first in everything we build. Systems only get access to the data they need, every important action is logged and your data stays under your control.'),
+                array('How much does AI development cost?', 'Every project is different, so we quote on exactly what you need. Tell us what you want to build and we will reply with a plan and a clear written quote.'),
+                array('Do you only work with businesses in Pretoria?', 'We are based in Pretoria and work with businesses in Centurion, Midrand, Johannesburg, across Gauteng, all over South Africa and beyond.'),
+            ),
+            'contact_title' => 'Tell us what you want to build',
+            'contact_text' => 'Share your idea and we will reply with a clear plan and a clear written quote.',
         ),
         'automation' => array(
             'slug' => 'ai-integration-automation-pretoria',
