@@ -400,3 +400,37 @@ function pw_migrate_ai_development()
     update_option('pw_content_version', '4', true);
 }
 add_action('init', 'pw_migrate_ai_development', 3);
+
+function pw_migrate_web_design_page()
+{
+    if (version_compare((string) get_option('pw_content_version', '0'), '5', '>=')) {
+        return;
+    }
+
+    if (pw_saved_mod_exists('footer_home_service') && 'Web design Pretoria' === trim((string) get_theme_mod('footer_home_service', ''))) {
+        remove_theme_mod('footer_home_service');
+    }
+
+    if (pw_saved_mod_exists('sp_home_title') && 'Web design in Pretoria' === trim((string) get_theme_mod('sp_home_title', ''))) {
+        remove_theme_mod('sp_home_title');
+    }
+
+    if (!pw_saved_mod_exists('svc_1_page') && false === stripos(pw_text('svc_1_title'), 'web design')) {
+        set_theme_mod('svc_1_page', '');
+        if (!pw_saved_mod_exists('svc_1_more')) {
+            set_theme_mod('svc_1_more', 'Learn more');
+        }
+    }
+
+    pw_link_home_card('webdesign', array(
+        'match' => 'web design',
+        'icon' => 'design',
+        'title' => 'Web Design',
+        'text' => 'Pretoria web design that turns visitors into customers. Custom layouts, strong branding and pages that look and feel amazing on every screen.',
+        'tags' => 'UI and UX, Branding, Responsive',
+        'more' => 'Web design in Pretoria',
+    ));
+
+    update_option('pw_content_version', '5', true);
+}
+add_action('init', 'pw_migrate_web_design_page', 4);

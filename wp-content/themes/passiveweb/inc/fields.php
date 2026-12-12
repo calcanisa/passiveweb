@@ -205,7 +205,7 @@ function pw_fields()
         array('cpu', 'AI Development', 'AI agents, custom AI applications, API development, web applications and advanced Rust applications built by AI engineers.', 'AI agents, APIs, Rust'),
         array('zap', 'AI Integration and Automation', 'AI integrations, business automation and custom AI agents that answer customers, process documents and take repetitive work off your team.', 'AI integration, Automation, AI agents'),
     );
-    $svc_pages = array(4 => array('apps', 'Mobile app development in Pretoria'), 6 => array('hosting', 'Web hosting in Pretoria'), 7 => array('security', 'AI cyber security in Pretoria'), 8 => array('development', 'AI development in Pretoria'), 9 => array('automation', 'AI integration and automation in Pretoria'));
+    $svc_pages = array(4 => array('apps', 'Mobile app development in Pretoria'), 1 => array('webdesign', 'Web design in Pretoria'), 6 => array('hosting', 'Web hosting in Pretoria'), 7 => array('security', 'AI cyber security in Pretoria'), 8 => array('development', 'AI development in Pretoria'), 9 => array('automation', 'AI integration and automation in Pretoria'));
     $page_choices = pw_service_choices();
     foreach ($svc as $i => $s) {
         $n = $i + 1;
@@ -381,7 +381,7 @@ function pw_fields()
             'footer_big' => pw_f('text', 'Giant footer words', 'Dream Catchers'),
             'footer_text' => pw_f('textarea', 'Footer text', 'Web design, web development, software, mobile apps, AI integration, automation, AI agent development, digital marketing, hosting and cyber security by AI engineers in Pretoria, South Africa.'),
             'footer_services_title' => pw_f('text', 'Services list heading (empty hides the list)', 'Services'),
-            'footer_home_service' => pw_f('text', 'Services list: home page link text', 'Web design Pretoria'),
+            'footer_home_service' => pw_f('text', 'Services list: home page link text', ''),
             'footer_copyright' => pw_f('text', 'Copyright line ({year} becomes the current year)', '© {year} Passive Web (Pty) Ltd. All rights reserved.'),
             'footer_top_text' => pw_f('text', 'Back to top text', 'Back to top'),
         ),

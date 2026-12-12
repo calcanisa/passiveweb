@@ -3,11 +3,68 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('PW_SERVICE_PAGES_VERSION', '4');
+define('PW_SERVICE_PAGES_VERSION', '5');
 
 function pw_service_page_config()
 {
     return array(
+        'webdesign' => array(
+            'slug' => 'web-design-pretoria',
+            'page_title' => 'Web Design Pretoria',
+            'section_title' => 'Service page: Web design',
+            'choice' => 'Web design page',
+            'menu_label' => 'Web design',
+            'icon' => 'design',
+            'card_text' => 'Custom websites that look amazing, load fast and rank on Google, designed and built in Pretoria.',
+            'seo_title' => 'Web Design Pretoria | Fast Websites That Rank on Google',
+            'seo_desc' => 'Web design in Pretoria by AI engineers. Custom, fast and secure websites that rank on Google, with domain, hosting and SEO handled for you.',
+            'hero_eyebrow' => 'Pretoria · Web design · SEO',
+            'hero_kicker' => 'Web design in Pretoria',
+            'hero_title' => 'Websites that',
+            'hero_highlight' => 'bring you customers',
+            'hero_text' => 'We design and build custom websites in Pretoria that look amazing, load fast and rank on Google. From your domain and branding to hosting and SEO, we handle everything and hand your site over once it all works. You stay passive.',
+            'hero_btn1_text' => 'Start my website',
+            'hero_btn2_text' => 'What you get',
+            'badges' => array('Custom design, no templates', 'Built to rank on Google', '100% satisfaction or R0'),
+            'intro_eyebrow' => 'Web designers in Pretoria',
+            'intro_title' => 'Web design that looks good and works even harder',
+            'intro_text' => "Your website is often the first thing a customer sees. Passive Web is a team of AI engineers and web designers in Pretoria who build custom websites for businesses, startups and personal brands: business sites, landing pages, online shops and portfolios that load fast, look great on every screen and turn visitors into customers.\n\nWe handle everything. Domain registration, business email, branding, design, development, hosting and SEO are all done for you, so you never have to deal with the technical side. You stay passive. We plan it, design it, build it and hand it over once everything works.\n\nEvery site is built to rank. We follow technical SEO best practice from the first line of code: fast loading, clean structure, mobile first layouts, schema markup and content written around what your customers search for, so people in Pretoria and across South Africa find you on Google.",
+            'feat_eyebrow' => 'What you get',
+            'feat_title' => 'Web design services',
+            'feat_text' => 'Everything your website needs, designed, built and looked after by one team.',
+            'features' => array(
+                array('design', 'Custom web design', 'Layouts designed around your brand and your customers, never a generic template.', 'UI and UX, Branding, Responsive'),
+                array('code', 'WordPress and custom builds', 'WordPress sites you can edit yourself, or fully custom builds when you need more power.', 'WordPress, Custom builds, CMS'),
+                array('search', 'SEO built in', 'Fast, clean, mobile first sites with schema markup and content written to rank on Google.', 'SEO, Speed, Schema'),
+                array('bag', 'Online shops', 'E-commerce stores with secure payments, stock management and a checkout that is easy to use.', 'E-commerce, Payments, WooCommerce'),
+                array('zap', 'Landing pages', 'Landing pages built to convert, for campaigns, launches and Google Ads.', 'Landing pages, Ads, Conversions'),
+                array('server', 'Hosting and care', 'Fast, secure hosting with backups, updates and monitoring so your site stays online.', 'Hosting, Backups, Updates'),
+            ),
+            'why_eyebrow' => 'Why Passive Web',
+            'why_title' => 'Why Pretoria businesses choose us for web design',
+            'why_text' => 'A website that looks great, gets found and is handed over only when it works.',
+            'why' => array(
+                array('user', 'You stay passive', 'We handle the domain, hosting, design, build and SEO. You approve what matters.'),
+                array('cpu', 'Built by AI engineers', 'We use AI to design, build and test faster, without cutting corners.'),
+                array('zap', 'Fast on every screen', 'Every site is built mobile first and tuned to load fast.'),
+                array('search', 'Made to be found', 'SEO is built in from day one, not added later.'),
+                array('shield', 'Secure by design', 'SSL, hardening and backups come standard with every site.'),
+                array('heart', '100% satisfaction or R0', 'Not happy with the work? The charge is R0. Simple as that.'),
+            ),
+            'faq_title' => 'Web design in Pretoria, answered',
+            'faqs' => array(
+                array('How much does a website cost in Pretoria?', 'Every website is different, so we quote on exactly what you need. Tell us about your business and we will reply with a plan and a clear written quote.'),
+                array('How long does it take to build a website?', 'It depends on the size of the site. A landing page is much quicker than an online shop or a large business site. Your quote includes a clear timeline before we start.'),
+                array('Will my website show up on Google?', 'Every site we build follows technical SEO best practice, with fast loading, clean structure, schema markup and content written around what your customers search for. No one can promise the number one spot, but we build every site to compete for it.'),
+                array('Can I update the website myself?', 'Yes. We can build on WordPress so you can change text, pictures and pages yourself, and we show you how. Or we can handle every update for you.'),
+                array('Do you register domains and set up email?', 'Yes. We register your domain, set up business email and connect everything, so you do not have to deal with any of the technical setup.'),
+                array('Do you redesign existing websites?', 'Yes. We can redesign your current site, move your content across and improve its speed, security and SEO without losing what already works.'),
+                array('Can you build an online shop?', 'Yes. We build online shops with secure payments, product and stock management and a checkout that is easy to use on any phone.'),
+                array('Do you only work with businesses in Pretoria?', 'We are based in Pretoria and work with businesses in Centurion, Midrand, Johannesburg, across Gauteng, all over South Africa and beyond.'),
+            ),
+            'contact_title' => 'Tell us about your website',
+            'contact_text' => 'Share what you need and we will reply with a clear plan and a clear written quote.',
+        ),
         'apps' => array(
             'slug' => 'mobile-app-development-pretoria',
             'page_title' => 'Mobile App Development Pretoria',
@@ -373,7 +430,7 @@ function pw_service_page_sections()
             'sp_related_enable' => pw_f('checkbox', 'Show links to the other services', true),
             'sp_related_eyebrow' => pw_f('text', 'Other services: small label', 'More from Passive Web'),
             'sp_related_title' => pw_f('text', 'Other services: heading', 'Explore our other services'),
-            'sp_home_title' => pw_f('text', 'Home page card: title', 'Web design in Pretoria'),
+            'sp_home_title' => pw_f('text', 'Home page card: title', ''),
             'sp_home_text' => pw_f('textarea', 'Home page card: text', 'Custom websites that look amazing, load fast and rank on Google.'),
             'sp_home_icon' => pw_f('select', 'Home page card: icon', 'design', array('choices' => $icons)),
             'sp_faq_eyebrow' => pw_f('text', 'FAQ small label', 'Questions'),
