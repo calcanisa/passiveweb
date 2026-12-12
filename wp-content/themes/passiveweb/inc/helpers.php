@@ -133,6 +133,7 @@ function pw_nav_items()
             $url = $page_url;
         }
         $children = array();
+        $child_current = false;
         if ('services' === $id) {
             $current = pw_current_service();
             if ('' !== pw_text('footer_home_service')) {
@@ -144,6 +145,7 @@ function pw_nav_items()
             if (count($children) < 2) {
                 $children = array();
             }
+            $child_current = '' !== $current && !empty($children);
         }
         $items[] = array(
             'id' => $id,
@@ -151,6 +153,7 @@ function pw_nav_items()
             'url' => $url,
             'is_page' => '' !== $page_url,
             'current' => '' !== $page_url && isset($pages[$id]) && pw_current_service() === $pages[$id],
+            'child_current' => $child_current,
             'children' => $children,
         );
     }

@@ -2968,8 +2968,184 @@ textarea {
 }
 
 .pw-hero--page {
-  min-height: 88vh;
-  min-height: 88svh;
+  min-height: 0;
+  padding: calc(var(--header-h) + 48px) 0 80px;
+}
+
+.pw-hero--page .pw-hero__title {
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
+}
+
+.pw-crumbs-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.pw-crumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .9rem;
+}
+
+.pw-crumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.pw-crumbs__item + .pw-crumbs__item::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid rgba(var(--text-rgb), .35);
+  border-right: 2px solid rgba(var(--text-rgb), .35);
+  transform: rotate(45deg);
+}
+
+.pw-crumbs__item a {
+  color: var(--muted);
+  transition: color .3s;
+}
+
+.pw-crumbs__item a:hover,
+.pw-crumbs__item a:focus-visible {
+  color: var(--text);
+}
+
+.pw-crumbs__item[aria-current="page"] {
+  color: var(--a1);
+  font-weight: 600;
+}
+
+.pw-emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.pw-emblem__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--a2-rgb), .22), rgba(var(--a3-rgb), .08) 55%, rgba(var(--bg-rgb), 0) 72%);
+}
+
+.pw-emblem__ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 2px dashed rgba(var(--a1-rgb), .3);
+  animation: pw-emblem-spin 60s linear infinite;
+}
+
+.pw-emblem__core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 3px rgba(var(--a1-rgb), .55), 0 0 60px rgba(var(--a2-rgb), .25);
+  color: var(--a1);
+}
+
+.pw-emblem__core .pw-icon {
+  width: 46%;
+  height: 46%;
+  stroke-width: 1.4;
+}
+
+.pw-emblem__label {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(var(--a1-rgb), .45);
+  color: #ffb27d;
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pw-emblem--mini {
+  display: none;
+  flex: 0 0 auto;
+  width: 64px;
+}
+
+.pw-emblem--mini .pw-emblem__core {
+  width: 100%;
+  box-shadow: inset 0 0 0 2px rgba(var(--a1-rgb), .55), 0 0 24px rgba(var(--a2-rgb), .25);
+}
+
+@keyframes pw-emblem-spin {
+  to { transform: rotate(360deg); }
+}
+
+.pw-nav__link.is-current {
+  color: var(--text);
+  background: rgba(var(--text-rgb), .06);
+}
+
+.pw-nav__link.is-current::after {
+  transform: translateX(-50%) scale(1);
+}
+
+.pw-nav__sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pw-nav__sublink[aria-current="page"] {
+  background: rgba(var(--a1-rgb), .12);
+  box-shadow: inset 0 0 0 1px rgba(var(--a1-rgb), .35);
+}
+
+.pw-nav__here {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #ffb27d;
+}
+
+@media (max-width: 960px) {
+  .pw-hero--page {
+    padding-bottom: 56px;
+  }
+
+  .pw-hero--page .pw-emblem:not(.pw-emblem--mini) {
+    display: none;
+  }
+
+  .pw-emblem--mini {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-emblem__ring {
+    animation: none;
+  }
 }
 
 .pw-training__actions {

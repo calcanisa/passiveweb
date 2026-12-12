@@ -20,6 +20,12 @@ $pw_reasons = pw_service_reasons($pw_key);
 $pw_faqs = pw_service_faqs($pw_key);
 $pw_related = pw_on('sp_related_enable') ? pw_service_links($pw_key) : array();
 $pw_total = count($pw_features);
+$pw_label = pw_sp_text($pw_key, 'menu_label');
+if ('' === $pw_label) {
+    $pw_label = pw_sp_text($pw_key, 'page_title');
+}
+$pw_icon_name = pw_mod(pw_sp_key($pw_key, 'icon'));
+$pw_services_label = pw_section_enabled('services') ? pw_text('services_nav') : '';
 $pw_last_class = '';
 if (2 === ($pw_total + 1) % 3) {
     $pw_last_class = ' pw-svc--wide';
@@ -38,8 +44,20 @@ get_header();
             <canvas class="pw-web" data-web></canvas>
         <?php endif; ?>
     </div>
-    <div class="pw-container pw-hero__inner<?php echo pw_on('hero_show_art') ? '' : ' pw-hero__inner--solo'; ?>">
+    <div class="pw-container pw-hero__inner">
         <div class="pw-hero__copy">
+            <div class="pw-crumbs-row pw-hero__fade" style="--d:.05s">
+                <span class="pw-emblem pw-emblem--mini" aria-hidden="true"><span class="pw-emblem__core"><?php echo pw_icon($pw_icon_name); ?></span></span>
+                <nav class="pw-crumbs" aria-label="Breadcrumb">
+                    <ol class="pw-crumbs__list">
+                        <li class="pw-crumbs__item"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
+                        <?php if ('' !== $pw_services_label) : ?>
+                            <li class="pw-crumbs__item"><a href="<?php echo esc_url(pw_link('#services')); ?>"><?php echo esc_html($pw_services_label); ?></a></li>
+                        <?php endif; ?>
+                        <li class="pw-crumbs__item" aria-current="page"><?php echo esc_html($pw_label); ?></li>
+                    </ol>
+                </nav>
+            </div>
             <?php if ('' !== pw_sp_text($pw_key, 'hero_eyebrow')) : ?>
                 <p class="pw-pill pw-hero__pill"><span class="pw-pill__dot" aria-hidden="true"></span><?php pw_e($pw_p . 'hero_eyebrow'); ?></p>
             <?php endif; ?>
@@ -69,20 +87,13 @@ get_header();
                 </ul>
             <?php endif; ?>
         </div>
-        <?php if (pw_on('hero_show_art')) : ?>
-            <div class="pw-hero__art" aria-hidden="true" data-hero-art>
-                <div class="pw-hero__art-inner" data-hero-art-inner>
-                    <?php echo pw_dreamcatcher(); ?>
-                </div>
-                <span class="pw-orb pw-orb--1"></span>
-                <span class="pw-orb pw-orb--2"></span>
-                <span class="pw-orb pw-orb--3"></span>
-            </div>
-        <?php endif; ?>
+        <div class="pw-emblem pw-hero__fade" style="--d:.3s" aria-hidden="true">
+            <span class="pw-emblem__glow"></span>
+            <span class="pw-emblem__ring"></span>
+            <span class="pw-emblem__core"><?php echo pw_icon($pw_icon_name); ?></span>
+            <span class="pw-emblem__label"><?php echo esc_html($pw_label); ?></span>
+        </div>
     </div>
-    <?php if ('' !== pw_text('hero_scroll_text')) : ?>
-        <a class="pw-scroll" href="#intro"><span class="pw-scroll__mouse" aria-hidden="true"><span></span></span><?php pw_e('hero_scroll_text'); ?></a>
-    <?php endif; ?>
 </section>
 
 <?php if ('' !== pw_sp_text($pw_key, 'intro_title') || '' !== pw_sp_text($pw_key, 'intro_text')) : ?>
