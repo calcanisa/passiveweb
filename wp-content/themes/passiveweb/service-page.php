@@ -26,6 +26,8 @@ if ('' === $pw_label) {
 }
 $pw_icon_name = pw_mod(pw_sp_key($pw_key, 'icon'));
 $pw_services_label = pw_section_enabled('services') ? pw_text('services_nav') : '';
+$pw_art = pw_service_art($pw_key);
+$pw_extra = pw_service_extra($pw_key);
 $pw_last_class = '';
 if (2 === ($pw_total + 1) % 3) {
     $pw_last_class = ' pw-svc--wide';
@@ -87,14 +89,78 @@ get_header();
                 </ul>
             <?php endif; ?>
         </div>
-        <div class="pw-emblem pw-hero__fade" style="--d:.3s" aria-hidden="true">
-            <span class="pw-emblem__glow"></span>
-            <span class="pw-emblem__ring"></span>
-            <span class="pw-emblem__core"><?php echo pw_icon($pw_icon_name); ?></span>
-            <span class="pw-emblem__label"><?php echo esc_html($pw_label); ?></span>
-        </div>
+        <?php if ('' !== $pw_art) : ?>
+            <div class="pw-svc-art pw-hero__fade" style="--d:.3s" aria-hidden="true">
+                <span class="pw-svc-art__glow"></span>
+                <?php echo $pw_art; ?>
+            </div>
+        <?php else : ?>
+            <div class="pw-emblem pw-hero__fade" style="--d:.3s" aria-hidden="true">
+                <span class="pw-emblem__glow"></span>
+                <span class="pw-emblem__ring"></span>
+                <span class="pw-emblem__core"><?php echo pw_icon($pw_icon_name); ?></span>
+                <span class="pw-emblem__label"><?php echo esc_html($pw_label); ?></span>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
+
+<?php if (!empty($pw_extra) && 'work' === $pw_extra['type']) : ?>
+    <?php get_template_part('template-parts/section', 'work'); ?>
+<?php elseif (!empty($pw_extra)) : ?>
+<section class="pw-section pw-section--light-alt pw-extra pw-extra--<?php echo esc_attr($pw_extra['type']); ?>" id="how">
+    <div class="pw-container">
+        <div class="pw-head">
+            <?php pw_eyebrow($pw_extra['eyebrow_key']); ?>
+            <?php pw_heading($pw_extra['title']); ?>
+        </div>
+        <?php if ('steps' === $pw_extra['type']) : ?>
+            <ol class="pw-xsteps pw-xsteps--<?php echo (int) count($pw_extra['items']); ?>" data-stagger>
+                <?php foreach ($pw_extra['items'] as $pw_i => $pw_step) : ?>
+                    <li class="pw-card pw-card--light pw-xstep" data-reveal style="--i:<?php echo (int) $pw_i; ?>">
+                        <span class="pw-xstep__num" aria-hidden="true"><?php echo (int) ($pw_i + 1); ?></span>
+                        <h3 class="pw-card__title"><?php echo esc_html($pw_step['title']); ?></h3>
+                        <?php if ('' !== $pw_step['text']) : ?>
+                            <p class="pw-card__text"><?php echo esc_html($pw_step['text']); ?></p>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        <?php elseif ('compare' === $pw_extra['type']) : ?>
+            <div class="pw-compare" data-stagger>
+                <div class="pw-card pw-card--light pw-compare__col" data-reveal style="--i:0">
+                    <h3 class="pw-card__title"><?php echo esc_html($pw_extra['before_title']); ?></h3>
+                    <ul class="pw-compare__list">
+                        <?php foreach ($pw_extra['before'] as $pw_line) : ?>
+                            <li><span class="pw-compare__dash" aria-hidden="true"></span><?php echo esc_html($pw_line); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <div class="pw-card pw-card--light pw-compare__col pw-compare__col--after" data-reveal style="--i:1">
+                    <h3 class="pw-card__title"><?php echo esc_html($pw_extra['after_title']); ?></h3>
+                    <ul class="pw-compare__list">
+                        <?php foreach ($pw_extra['after'] as $pw_line) : ?>
+                            <li><span class="pw-compare__check" aria-hidden="true"><?php echo pw_icon('check'); ?></span><?php echo esc_html($pw_line); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            </div>
+        <?php elseif ('chips' === $pw_extra['type']) : ?>
+            <ul class="pw-chips" data-stagger>
+                <?php foreach ($pw_extra['items'] as $pw_i => $pw_chip) : ?>
+                    <li class="pw-chips__item" data-reveal style="--i:<?php echo (int) $pw_i; ?>"><?php echo esc_html($pw_chip); ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php else : ?>
+            <ul class="pw-checklist" data-stagger>
+                <?php foreach ($pw_extra['items'] as $pw_i => $pw_item) : ?>
+                    <li class="pw-card pw-card--light pw-checklist__item" data-reveal style="--i:<?php echo (int) $pw_i; ?>"><span class="pw-checklist__icon" aria-hidden="true"><?php echo pw_icon('check'); ?></span><?php echo esc_html($pw_item); ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </div>
+</section>
+<?php endif; ?>
 
 <?php if ('' !== pw_sp_text($pw_key, 'intro_title') || '' !== pw_sp_text($pw_key, 'intro_text')) : ?>
 <section class="pw-section pw-section--light pw-about" id="intro">

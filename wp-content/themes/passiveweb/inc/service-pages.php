@@ -489,6 +489,7 @@ function pw_service_page_sections()
             $f[$p . "faq_{$n}_q"] = pw_f('text', "Question {$n} (empty hides it)", $faq[0]);
             $f[$p . "faq_{$n}_a"] = pw_f('textarea', "Answer {$n}", $faq[1]);
         }
+        $f = array_merge($f, pw_service_extra_fields($key));
         $f[$p . 'contact_title'] = pw_f('text', 'Contact: heading', $cfg['contact_title']);
         $f[$p . 'contact_text'] = pw_f('textarea', 'Contact: paragraph', $cfg['contact_text']);
 
