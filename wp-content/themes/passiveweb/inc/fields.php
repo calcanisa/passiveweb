@@ -87,7 +87,7 @@ function pw_fields()
         'fields' => array(
             'section_order' => pw_f('text', 'Section order', implode(',', pw_section_ids()), array('description' => 'Comma separated, the hero always comes first. Available: about, services, work, ai, included, training, process, faq, contact')),
             'marquee_enable' => pw_f('checkbox', 'Show the moving services ribbon under the hero', true),
-            'marquee_items' => pw_f('textarea', 'Ribbon items (one per line)', "Web Design Pretoria\nWeb Development\nSoftware Development\nMobile Applications\nDigital Marketing\nHosting and Maintenance\nCyber Security\nAI Training\nAI Integration\nAutomation\nAI Agent Development"),
+            'marquee_items' => pw_f('textarea', 'Ribbon items (one per line)', "Web Design Pretoria\nWeb Development\nSoftware Development\nMobile Applications\nDigital Marketing\nHosting and Maintenance\nCyber Security\nAI Training\nAI Integration\nAutomation\nAI Agent Development\nAI Development\nAPI Development\nRust Applications"),
         ),
     );
 
@@ -202,10 +202,10 @@ function pw_fields()
         array('chart', 'Digital Marketing', 'SEO, Google Ads and social media campaigns that put your business in front of people ready to buy.', 'SEO, Google Ads, Social media'),
         array('server', 'Hosting and Maintenance', 'Fast managed hosting with backups, updates and monitoring, so your website stays online and up to date.', 'Managed hosting, Backups, Updates'),
         array('shield', 'Cyber Security', 'Security audits, hardening, SSL, firewalls and malware protection. We think like attackers so you do not have to.', 'Audits, Hardening, Protection'),
-        array('cpu', '', '', ''),
+        array('cpu', 'AI Development', 'AI agents, custom AI applications, API development, web applications and advanced Rust applications built by AI engineers.', 'AI agents, APIs, Rust'),
         array('zap', 'AI Integration and Automation', 'AI integrations, business automation and custom AI agents that answer customers, process documents and take repetitive work off your team.', 'AI integration, Automation, AI agents'),
     );
-    $svc_pages = array(4 => array('apps', 'Mobile app development in Pretoria'), 6 => array('hosting', 'Web hosting in Pretoria'), 9 => array('automation', 'AI integration and automation in Pretoria'));
+    $svc_pages = array(4 => array('apps', 'Mobile app development in Pretoria'), 6 => array('hosting', 'Web hosting in Pretoria'), 7 => array('security', 'AI cyber security in Pretoria'), 8 => array('development', 'AI development in Pretoria'), 9 => array('automation', 'AI integration and automation in Pretoria'));
     $page_choices = pw_service_choices();
     foreach ($svc as $i => $s) {
         $n = $i + 1;

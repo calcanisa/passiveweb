@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('PW_SERVICE_PAGES_VERSION', '3');
+define('PW_SERVICE_PAGES_VERSION', '4');
 
 function pw_service_page_config()
 {
@@ -183,7 +183,7 @@ function pw_service_page_config()
             'menu_label' => 'AI integration and automation',
             'icon' => 'zap',
             'card_text' => 'AI agents, business automation and AI integrations built into the systems you already use.',
-            'seo_title' => 'AI Integration and Automation Pretoria | AI Agent Development',
+            'seo_title' => 'AI Integration and Automation Pretoria | Passive Web',
             'seo_desc' => 'AI integration, business automation and AI agent development in Pretoria. We connect AI to your systems and build agents that save your team hours.',
             'hero_eyebrow' => 'Pretoria · AI agents · Automation',
             'hero_kicker' => 'AI integration and automation in Pretoria',
@@ -229,6 +229,63 @@ function pw_service_page_config()
             ),
             'contact_title' => 'Tell us what you want to automate',
             'contact_text' => 'Describe the work that eats up your time and we will reply with a clear plan and a clear written quote.',
+        ),
+        'security' => array(
+            'slug' => 'ai-cyber-security-pretoria',
+            'page_title' => 'AI Cyber Security Pretoria',
+            'section_title' => 'Service page: AI cyber security',
+            'choice' => 'AI cyber security page',
+            'menu_label' => 'AI cyber security',
+            'icon' => 'shield',
+            'card_text' => 'Security audits, penetration testing and AI powered threat detection that keep your website, apps and data safe.',
+            'seo_title' => 'AI Cyber Security Pretoria | Audits and Threat Detection',
+            'seo_desc' => 'AI powered cyber security in Pretoria. Security audits, penetration testing, threat detection and hardening for websites, apps and business systems.',
+            'hero_eyebrow' => 'Pretoria · Cyber security · AI',
+            'hero_kicker' => 'AI cyber security in Pretoria',
+            'hero_title' => 'We think like',
+            'hero_highlight' => 'attackers',
+            'hero_text' => 'We are AI engineers in Pretoria who use AI to find the weaknesses in your websites, apps and systems before attackers do. We audit, test and harden everything, help you fix every finding and keep watch for new threats. You stay passive. We keep you safe.',
+            'hero_btn1_text' => 'Secure my business',
+            'hero_btn2_text' => 'What we do',
+            'badges' => array('AI powered threat detection', 'Security audits and penetration testing', '100% satisfaction or R0'),
+            'intro_eyebrow' => 'Cyber security in Pretoria',
+            'intro_title' => 'Cyber security that uses AI to stay ahead of attackers',
+            'intro_text' => "Attackers already use AI to find weak passwords, unpatched software and exposed data faster than ever. Your protection has to keep up. Passive Web is a team of AI engineers in Pretoria who build software every day and think like attackers, so we know where systems break and how to close the gaps before someone else finds them.\n\nWe use AI to speed up the work that matters: scanning your websites and applications for vulnerabilities, reviewing code and configurations, spotting unusual activity in logs and traffic, and ranking every finding by real risk, so the most dangerous problems get fixed first. A person checks every finding before it reaches you, with clear steps to fix it.\n\nWe also secure the AI your business uses. AI agents, chatbots and integrations open new doors for attackers through prompt injection, data leaks and access they should never have. We test them, lock them down and make sure each one can only see and do what its job needs. You stay passive. We handle the audits, the fixes and the follow up.",
+            'feat_eyebrow' => 'What we do',
+            'feat_title' => 'AI cyber security services',
+            'feat_text' => 'From a one off audit to ongoing protection, every service is built around how attackers really work.',
+            'features' => array(
+                array('search', 'Security audits', 'A full review of your website, apps, servers and cloud setup, with every finding ranked by risk and explained in plain language.', 'Audits, Risk reports, Fix plans'),
+                array('target', 'Penetration testing', 'We attack your systems the way real attackers would, with your written permission, to find the gaps before they do.', 'Pen testing, Web apps, APIs'),
+                array('cpu', 'AI threat detection', 'AI that watches logs and traffic for unusual activity, flags real threats and cuts out the noise.', 'Threat detection, Logs, Alerts'),
+                array('code', 'Secure code review', 'AI assisted reviews of your code and configurations that catch vulnerabilities before they go live.', 'Code review, OWASP, Configurations'),
+                array('shield', 'Hardening and protection', 'SSL, firewalls, malware protection, backups and secure settings for your websites, servers and email.', 'Hardening, Firewalls, Malware'),
+                array('spark', 'AI and agent security', 'Testing and locking down chatbots, AI agents and integrations against prompt injection, data leaks and misuse.', 'Prompt injection, AI agents, Data leaks'),
+            ),
+            'why_eyebrow' => 'Why Passive Web',
+            'why_title' => 'Why Pretoria businesses trust us with their security',
+            'why_text' => 'Attackers do not wait, so neither do we.',
+            'why' => array(
+                array('target', 'We think like attackers', 'We build software every day, so we know exactly where systems break.'),
+                array('cpu', 'AI that speeds up security', 'AI scans, sorts and ranks findings fast, and a person checks every one.'),
+                array('check', 'Fixes, not just reports', 'We do not hand you a long report and walk away. We help fix every finding.'),
+                array('user', 'You stay passive', 'We handle the audits, the fixes and the follow up. You approve what matters.'),
+                array('layers', 'Works with what you have', 'We secure your existing website, apps and systems without making you start over.'),
+                array('heart', '100% satisfaction or R0', 'Not happy with the work? The charge is R0. Simple as that.'),
+            ),
+            'faq_title' => 'AI cyber security in Pretoria, answered',
+            'faqs' => array(
+                array('What is AI cyber security?', 'It means using AI to find, sort and respond to security threats faster than people can alone, and securing the AI tools your business uses. AI scans systems, reviews code and watches activity, and our team checks every finding and fixes what matters.'),
+                array('What is penetration testing?', 'A penetration test is a controlled attack on your systems, done with your written permission, to find weaknesses before real attackers do. You get a clear report ranked by risk, with steps to fix each problem.'),
+                array('How often should we have a security audit?', 'At least once a year, and after any big change such as a new website, app, server or AI system. Businesses that handle payments or personal information should test more often.'),
+                array('Can you secure our AI chatbots and agents?', 'Yes. We test AI chatbots, agents and integrations for prompt injection, data leaks and misuse, then limit each one to the data and actions its job needs.'),
+                array('Will testing break our website or slow it down?', 'No. We plan every test with you, avoid busy times and use safe methods on live systems. Anything risky is tested on a copy first.'),
+                array('Our website was hacked. Can you help?', 'Yes. We clean up the damage, find out how the attacker got in, close the gap and harden your site so it does not happen again.'),
+                array('How much does cyber security cost?', 'Every business is different, so we quote on exactly what you need. Tell us what you want protected and we will reply with a plan and a clear written quote.'),
+                array('Do you only work with businesses in Pretoria?', 'We are based in Pretoria and work with businesses in Centurion, Midrand, Johannesburg, across Gauteng, all over South Africa and beyond.'),
+            ),
+            'contact_title' => 'Tell us what you want protected',
+            'contact_text' => 'Tell us about your website, apps and systems and we will reply with a clear plan and a clear written quote.',
         ),
         'hosting' => array(
             'slug' => 'web-hosting-pretoria',

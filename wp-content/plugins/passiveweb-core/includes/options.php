@@ -19,7 +19,7 @@ function pwc_option_fields()
                 'label_service' => array('text', 'Service label', 'What do you need?'),
                 'label_message' => array('text', 'Message label', 'Tell us about it'),
                 'placeholder_message' => array('text', 'Message placeholder', 'Your idea, your goals, and anything else we should know.'),
-                'service_options' => array('textarea', 'Service options (one per line)', "A complete project\nWeb design\nWeb development\nSoftware development\nMobile application\nDigital marketing\nHosting and maintenance\nCyber security\nAI training\nAI integration and automation\nBusiness, domain and payment gateway registration\nSomething else"),
+                'service_options' => array('textarea', 'Service options (one per line)', "A complete project\nWeb design\nWeb development\nSoftware development\nMobile application\nDigital marketing\nHosting and maintenance\nCyber security\nAI training\nAI integration and automation\nAI development\nBusiness, domain and payment gateway registration\nSomething else"),
                 'show_required' => array('checkbox', 'Show a required marker next to required labels (on the same line)', true),
                 'button_text' => array('text', 'Button text', 'Get my quote'),
                 'button_sending' => array('text', 'Button text while sending', 'Sending'),
@@ -209,3 +209,38 @@ function pwc_migrate_ai_automation()
     update_option('pwc_options_version', '3', true);
 }
 add_action('init', 'pwc_migrate_ai_automation', 2);
+
+function pwc_migrate_ai_development()
+{
+    if (version_compare((string) get_option('pwc_options_version', '0'), '4', '>=')) {
+        return;
+    }
+    $saved = get_option('pwc_options', array());
+    if (is_array($saved) && isset($saved['service_options']) && is_string($saved['service_options'])) {
+        $lines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $saved['service_options'])), 'strlen'));
+        $has = false;
+        foreach ($lines as $line) {
+            if (0 === strcasecmp($line, 'AI development')) {
+                $has = true;
+                break;
+            }
+        }
+        if (!$has) {
+            $position = count($lines);
+            foreach ($lines as $index => $line) {
+                if (0 === strcasecmp($line, 'AI integration and automation')) {
+                    $position = $index + 1;
+                    break;
+                }
+                if (0 === strcasecmp($line, 'Something else')) {
+                    $position = $index;
+                }
+            }
+            array_splice($lines, $position, 0, array('AI development'));
+            $saved['service_options'] = implode("\n", $lines);
+            update_option('pwc_options', $saved);
+        }
+    }
+    update_option('pwc_options_version', '4', true);
+}
+add_action('init', 'pwc_migrate_ai_development', 3);

@@ -313,3 +313,90 @@ function pw_migrate_ai_automation()
     update_option('pw_content_version', '3', true);
 }
 add_action('init', 'pw_migrate_ai_automation', 2);
+
+function pw_link_home_card($page, $card)
+{
+    for ($n = 1; $n <= 9; $n++) {
+        if ($page === pw_mod("svc_{$n}_page") && '' !== pw_text("svc_{$n}_title")) {
+            if (!pw_saved_mod_exists("svc_{$n}_title") && !pw_on("svc_{$n}_enable")) {
+                set_theme_mod("svc_{$n}_enable", true);
+            }
+            return;
+        }
+    }
+    if (!empty($card['match'])) {
+        for ($n = 1; $n <= 9; $n++) {
+            if ('' === pw_mod("svc_{$n}_page") && false !== stripos(pw_text("svc_{$n}_title"), $card['match'])) {
+                set_theme_mod("svc_{$n}_page", $page);
+                $more = pw_text("svc_{$n}_more");
+                if ('' === $more || 'Learn more' === $more) {
+                    set_theme_mod("svc_{$n}_more", $card['more']);
+                }
+                return;
+            }
+        }
+    }
+    for ($n = 1; $n <= 9; $n++) {
+        if ('' === pw_text("svc_{$n}_title")) {
+            set_theme_mod("svc_{$n}_enable", true);
+            set_theme_mod("svc_{$n}_icon", $card['icon']);
+            set_theme_mod("svc_{$n}_title", $card['title']);
+            set_theme_mod("svc_{$n}_text", $card['text']);
+            set_theme_mod("svc_{$n}_tags", $card['tags']);
+            set_theme_mod("svc_{$n}_page", $page);
+            set_theme_mod("svc_{$n}_more", $card['more']);
+            return;
+        }
+    }
+}
+
+function pw_migrate_ai_development()
+{
+    if (version_compare((string) get_option('pw_content_version', '0'), '4', '>=')) {
+        return;
+    }
+
+    pw_insert_lines('marquee_items', array('AI Development', 'API Development', 'Rust Applications'), 'AI Agent Development');
+
+    $old_title = 'AI Integration and Automation Pretoria | AI Agent Development';
+    if (pw_saved_mod_exists('sp_automation_seo_title') && $old_title === trim((string) get_theme_mod('sp_automation_seo_title', ''))) {
+        remove_theme_mod('sp_automation_seo_title');
+    }
+
+    if (pw_saved_mod_exists('svc_8_title') && !pw_saved_mod_exists('svc_8_page')) {
+        $previous = array('enable' => false, 'icon' => 'cpu', 'text' => '', 'tags' => '', 'page' => '', 'more' => 'Learn more');
+        foreach ($previous as $field => $value) {
+            if (!pw_saved_mod_exists("svc_8_{$field}")) {
+                set_theme_mod("svc_8_{$field}", $value);
+            }
+        }
+    }
+
+    if (!pw_saved_mod_exists('svc_7_page') && false === stripos(pw_text('svc_7_title'), 'cyber')) {
+        set_theme_mod('svc_7_page', '');
+        if (!pw_saved_mod_exists('svc_7_more')) {
+            set_theme_mod('svc_7_more', 'Learn more');
+        }
+    }
+
+    pw_link_home_card('security', array(
+        'match' => 'cyber',
+        'icon' => 'shield',
+        'title' => 'Cyber Security',
+        'text' => 'Security audits, hardening, SSL, firewalls and malware protection. We think like attackers so you do not have to.',
+        'tags' => 'Audits, Hardening, Protection',
+        'more' => 'AI cyber security in Pretoria',
+    ));
+
+    pw_link_home_card('development', array(
+        'match' => '',
+        'icon' => 'cpu',
+        'title' => 'AI Development',
+        'text' => 'AI agents, custom AI applications, API development, web applications and advanced Rust applications built by AI engineers.',
+        'tags' => 'AI agents, APIs, Rust',
+        'more' => 'AI development in Pretoria',
+    ));
+
+    update_option('pw_content_version', '4', true);
+}
+add_action('init', 'pw_migrate_ai_development', 3);
