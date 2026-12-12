@@ -276,3 +276,31 @@ function pw_socials()
     }
     return $out;
 }
+
+function pw_brand_inner($eager = false)
+{
+    $logo_id = has_custom_logo() ? (int) get_theme_mod('custom_logo') : 0;
+    if ($logo_id) {
+        $attrs = array(
+            'class' => 'pw-brand__logo',
+            'alt' => pw_text('logo_text'),
+            'loading' => $eager ? 'eager' : 'lazy',
+            'decoding' => 'async',
+        );
+        if ($eager) {
+            $attrs['fetchpriority'] = 'high';
+        }
+        $img = wp_get_attachment_image($logo_id, 'full', false, $attrs);
+        if ('' !== $img) {
+            echo $img;
+            return;
+        }
+    }
+    echo pw_mark('pw-brand__mark');
+    echo '<span class="pw-brand__text"><span class="pw-brand__name">' . esc_html(pw_text('logo_text')) . '</span>';
+    if ('' !== pw_text('logo_tagline')) {
+        echo '<span class="pw-brand__tag">' . esc_html(pw_text('logo_tagline')) . '</span>';
+    }
+    echo '</span>';
+}
+

@@ -15,13 +15,7 @@ $pw_services = '' !== pw_text('footer_services_title') ? pw_service_links() : ar
         <div class="pw-footer__grid<?php echo !empty($pw_services) ? ' pw-footer__grid--services' : ''; ?>">
             <div class="pw-footer__brand">
                 <a class="pw-brand" href="<?php echo esc_url(home_url('/')); ?>">
-                    <?php echo pw_mark('pw-brand__mark'); ?>
-                    <span class="pw-brand__text">
-                        <span class="pw-brand__name"><?php pw_e('logo_text'); ?></span>
-                        <?php if ('' !== pw_text('logo_tagline')) : ?>
-                            <span class="pw-brand__tag"><?php pw_e('logo_tagline'); ?></span>
-                        <?php endif; ?>
-                    </span>
+                    <?php pw_brand_inner(false); ?>
                 </a>
                 <?php if ('' !== pw_text('footer_text')) : ?>
                     <p class="pw-footer__text"><?php pw_e('footer_text'); ?></p>

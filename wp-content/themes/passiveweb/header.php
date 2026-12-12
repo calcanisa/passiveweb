@@ -23,25 +23,7 @@ $pw_cta = pw_text('header_cta_text');
 <header class="pw-header" data-header>
     <div class="pw-container pw-header__inner">
         <a class="pw-brand" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-            <?php if (has_custom_logo()) : ?>
-                <?php
-                $pw_logo_id = get_theme_mod('custom_logo');
-                echo wp_get_attachment_image($pw_logo_id, 'full', false, array(
-                    'class' => 'pw-brand__logo',
-                    'alt' => esc_attr(pw_text('logo_text')),
-                    'loading' => 'eager',
-                    'fetchpriority' => 'high',
-                ));
-                ?>
-            <?php else : ?>
-                <?php echo pw_mark('pw-brand__mark'); ?>
-                <span class="pw-brand__text">
-                    <span class="pw-brand__name"><?php pw_e('logo_text'); ?></span>
-                    <?php if ('' !== pw_text('logo_tagline')) : ?>
-                        <span class="pw-brand__tag"><?php pw_e('logo_tagline'); ?></span>
-                    <?php endif; ?>
-                </span>
-            <?php endif; ?>
+            <?php pw_brand_inner(true); ?>
         </a>
         <nav class="pw-nav" id="pw-nav" aria-label="Main menu" data-nav>
             <?php if (!empty($pw_nav)) : ?>
