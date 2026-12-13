@@ -123,6 +123,9 @@ function pw_body_classes($classes)
     $site = function_exists('pw_current_site_page') ? pw_current_site_page() : '';
     if ('' !== pw_current_service()) {
         $classes[] = 'pw-service';
+        if (6 === pw_sv_variant(pw_current_service())) {
+            $classes[] = 'pw-light-top';
+        }
     } elseif ('' !== $site && pw_site_page_has_template($site)) {
         $classes[] = 'pw-sitepage';
         $classes[] = 'pw-sitepage--' . $site;
