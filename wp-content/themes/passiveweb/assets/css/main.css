@@ -3301,7 +3301,8 @@ a.pw-audience__card:focus-visible {
   text-transform: uppercase;
 }
 
-.pw-work .pw-tags li {
+.pw-work .pw-tags li,
+.pw-card--light .pw-tags li {
   color: rgba(var(--ink-rgb), .75);
   background: rgba(var(--ink-rgb), .04);
   box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), .1);
