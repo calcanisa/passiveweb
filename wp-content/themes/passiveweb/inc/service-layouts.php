@@ -757,14 +757,15 @@ function pw_sv_related($c)
                             <a href="<?php echo esc_url($link['url']); ?>">
                                 <?php if (3 === $v) : ?>
                                     <span class="sv-rel-cards__num" aria-hidden="true"><?php echo esc_html(str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)); ?></span>
+                                    <span class="sv-rel-cards__icon" aria-hidden="true"><?php echo pw_icon($link['icon']); ?></span>
                                 <?php elseif (1 !== $v) : ?>
                                     <span class="sv-rel__icon" aria-hidden="true"><?php echo pw_icon($link['icon']); ?></span>
                                 <?php endif; ?>
                                 <span class="sv-rel__label"><?php echo esc_html($link['label']); ?></span>
-                                <?php if (6 === $v && '' !== $link['text']) : ?>
+                                <?php if (in_array($v, array(3, 6), true) && '' !== $link['text']) : ?>
                                     <span class="sv-rel__text"><?php echo esc_html($link['text']); ?></span>
                                 <?php endif; ?>
-                                <?php if (1 === $v) : ?>
+                                <?php if (1 === $v || 3 === $v) : ?>
                                     <span class="sv-rel__arrow" aria-hidden="true"><?php echo pw_icon('arrow'); ?></span>
                                 <?php endif; ?>
                             </a>
