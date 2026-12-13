@@ -67,17 +67,28 @@ function pw_enqueue()
     if (function_exists('pw_current_service') && '' !== pw_current_service()) {
         wp_enqueue_style('pw-service-layouts', PW_URI . '/assets/css/service-layouts.css', array('pw-main'), pw_asset_version('/assets/css/service-layouts.css'));
     }
+    $site = function_exists('pw_current_site_page') ? pw_current_site_page() : '';
+    $site_template = '' !== $site && pw_site_page_has_template($site);
+    if ($site_template) {
+        wp_enqueue_style('pw-pages', PW_URI . '/assets/css/pages.css', array('pw-main'), pw_asset_version('/assets/css/pages.css'));
+    }
 
     wp_enqueue_script('pw-main', PW_URI . '/assets/js/main.js', array(), pw_asset_version('/assets/js/main.js'), array(
         'in_footer' => true,
         'strategy' => 'defer',
     ));
+    if ($site_template && in_array($site, array('work', 'faq'), true)) {
+        wp_enqueue_script('pw-pages', PW_URI . '/assets/js/pages.js', array('pw-main'), pw_asset_version('/assets/js/pages.js'), array(
+            'in_footer' => true,
+            'strategy' => 'defer',
+        ));
+    }
 
     if (!is_admin() && !is_customize_preview()) {
         wp_dequeue_style('wp-block-library');
         wp_dequeue_style('wp-block-library-theme');
         wp_dequeue_style('classic-theme-styles');
-        if (is_front_page() || '' !== pw_current_service()) {
+        if (is_front_page() || '' !== pw_current_service() || $site_template) {
             wp_dequeue_style('global-styles');
         }
     }
@@ -109,8 +120,12 @@ function pw_body_classes($classes)
             $classes[] = 'pw-fx-' . $class;
         }
     }
+    $site = function_exists('pw_current_site_page') ? pw_current_site_page() : '';
     if ('' !== pw_current_service()) {
         $classes[] = 'pw-service';
+    } elseif ('' !== $site && pw_site_page_has_template($site)) {
+        $classes[] = 'pw-sitepage';
+        $classes[] = 'pw-sitepage--' . $site;
     } elseif (!is_front_page()) {
         $classes[] = 'pw-inner';
     }

@@ -112,6 +112,11 @@ function pw_customize_register($wp_customize)
         'description' => 'Edit the mobile apps, AI training and web hosting pages. Open a service page in the preview to see your changes.',
         'priority' => 21,
     ));
+    $wp_customize->add_panel('pw_pg_panel', array(
+        'title' => 'Passive Web Pages',
+        'description' => 'Edit the About Us, Our work, FAQ, Terms and Privacy pages. Open a page in the preview to see your changes.',
+        'priority' => 22,
+    ));
 
     $priority = 10;
     foreach (pw_fields() as $section_id => $section) {

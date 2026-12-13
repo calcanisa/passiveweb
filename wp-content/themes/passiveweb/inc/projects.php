@@ -3,6 +3,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+define('PW_GALLERY_MAX', 30);
+
 function pw_register_projects()
 {
     register_post_type('pw_project', array(
@@ -49,6 +51,8 @@ add_action('after_setup_theme', 'pw_project_thumbnail_support', 11);
 function pw_project_meta_box()
 {
     add_meta_box('pw_project_details', 'Project details', 'pw_project_meta_box_render', 'pw_project', 'normal', 'high');
+    add_meta_box('pw_project_gallery', 'Project pictures (Our work pop-up)', 'pw_project_gallery_render', 'pw_project', 'normal', 'high');
+    add_meta_box('pw_project_logo', 'Client logo (About Us page)', 'pw_project_logo_render', 'pw_project', 'side', 'low');
 }
 add_action('add_meta_boxes', 'pw_project_meta_box');
 
@@ -75,6 +79,87 @@ function pw_project_meta_box_render($post)
     <?php
 }
 
+function pw_project_gallery_ids($post_id)
+{
+    $raw = (string) get_post_meta($post_id, '_pw_gallery', true);
+    $ids = array();
+    foreach (explode(',', $raw) as $id) {
+        $id = absint($id);
+        if ($id && !in_array($id, $ids, true)) {
+            $ids[] = $id;
+        }
+    }
+    return $ids;
+}
+
+function pw_project_gallery_render($post)
+{
+    $ids = pw_project_gallery_ids($post->ID);
+    ?>
+    <div class="pw-pick" data-pw-gallery>
+        <input type="hidden" name="pw_gallery" value="<?php echo esc_attr(implode(',', $ids)); ?>" data-pw-gallery-input>
+        <ul class="pw-pick__list" data-pw-gallery-list>
+            <?php foreach ($ids as $id) : ?>
+                <?php $thumb = wp_get_attachment_image_url($id, 'thumbnail'); ?>
+                <?php if ($thumb) : ?>
+                    <li class="pw-pick__item" data-id="<?php echo (int) $id; ?>">
+                        <img src="<?php echo esc_url($thumb); ?>" alt="">
+                        <button type="button" class="pw-pick__remove" data-pw-gallery-remove aria-label="Remove picture">&times;</button>
+                    </li>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </ul>
+        <p>
+            <button type="button" class="button button-primary" data-pw-gallery-add>Add pictures</button>
+            <button type="button" class="button" data-pw-gallery-clear<?php echo empty($ids) ? ' hidden' : ''; ?>>Remove all</button>
+        </p>
+        <p class="description">These pictures show in the pop-up when someone clicks the project on the Our work page. The screenshot (featured image) is always shown first. Drag pictures to change the order. Up to <?php echo (int) PW_GALLERY_MAX; ?> pictures.</p>
+    </div>
+    <?php
+}
+
+function pw_project_logo_render($post)
+{
+    $id = absint(get_post_meta($post->ID, '_pw_logo', true));
+    $url = $id ? wp_get_attachment_image_url($id, 'medium') : '';
+    ?>
+    <div class="pw-pick pw-pick--logo" data-pw-logo>
+        <input type="hidden" name="pw_logo" value="<?php echo $url ? (int) $id : ''; ?>" data-pw-logo-input>
+        <div class="pw-pick__logo" data-pw-logo-preview><?php if ($url) : ?><img src="<?php echo esc_url($url); ?>" alt=""><?php endif; ?></div>
+        <p>
+            <button type="button" class="button" data-pw-logo-add>Choose logo</button>
+            <button type="button" class="button-link" data-pw-logo-remove<?php echo $url ? '' : ' hidden'; ?>>Remove</button>
+        </p>
+        <p class="description">Optional. Shown on the About Us page. Without a logo the project name is shown instead.</p>
+    </div>
+    <?php
+}
+
+function pw_project_admin_assets($hook)
+{
+    if (!in_array($hook, array('post.php', 'post-new.php'), true)) {
+        return;
+    }
+    $screen = get_current_screen();
+    if (!$screen || 'pw_project' !== $screen->post_type) {
+        return;
+    }
+    wp_enqueue_media();
+    wp_enqueue_style('pw-admin-projects', PW_URI . '/assets/css/admin-projects.css', array(), pw_asset_version('/assets/css/admin-projects.css'));
+    wp_enqueue_script('pw-admin-projects', PW_URI . '/assets/js/admin-projects.js', array('jquery', 'jquery-ui-sortable'), pw_asset_version('/assets/js/admin-projects.js'), true);
+    wp_localize_script('pw-admin-projects', 'pwProjects', array('max' => PW_GALLERY_MAX));
+}
+add_action('admin_enqueue_scripts', 'pw_project_admin_assets');
+
+function pw_clean_image_id($id)
+{
+    $id = absint($id);
+    if (!$id || 'attachment' !== get_post_type($id) || !wp_attachment_is_image($id) || !current_user_can('read_post', $id)) {
+        return 0;
+    }
+    return $id;
+}
+
 function pw_project_save($post_id)
 {
     if (!isset($_POST['pw_project_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['pw_project_nonce'])), 'pw_project_save')) {
@@ -91,6 +176,30 @@ function pw_project_save($post_id)
 
     $services = isset($_POST['pw_services']) ? sanitize_text_field(wp_unslash($_POST['pw_services'])) : '';
     update_post_meta($post_id, '_pw_services', mb_substr($services, 0, 200));
+
+    $gallery = array();
+    $raw = isset($_POST['pw_gallery']) ? sanitize_text_field(wp_unslash($_POST['pw_gallery'])) : '';
+    foreach (array_slice(explode(',', $raw), 0, PW_GALLERY_MAX * 2) as $id) {
+        $id = pw_clean_image_id($id);
+        if ($id && !in_array($id, $gallery, true)) {
+            $gallery[] = $id;
+        }
+        if (count($gallery) >= PW_GALLERY_MAX) {
+            break;
+        }
+    }
+    if (empty($gallery)) {
+        delete_post_meta($post_id, '_pw_gallery');
+    } else {
+        update_post_meta($post_id, '_pw_gallery', implode(',', $gallery));
+    }
+
+    $logo = isset($_POST['pw_logo']) ? pw_clean_image_id(sanitize_text_field(wp_unslash($_POST['pw_logo']))) : 0;
+    if ($logo) {
+        update_post_meta($post_id, '_pw_logo', $logo);
+    } else {
+        delete_post_meta($post_id, '_pw_logo');
+    }
 }
 add_action('save_post_pw_project', 'pw_project_save');
 
@@ -122,6 +231,8 @@ function pw_get_projects($limit = 6)
             'services' => $services,
             'excerpt' => wp_strip_all_tags((string) $post->post_excerpt),
             'shot' => (int) get_post_thumbnail_id($post),
+            'gallery' => pw_project_gallery_ids($post->ID),
+            'logo' => absint(get_post_meta($post->ID, '_pw_logo', true)),
         );
     }
     $cache[$limit] = $projects;

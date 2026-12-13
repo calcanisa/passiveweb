@@ -59,7 +59,7 @@ function pw_sv_context($key)
         'related' => $related,
         'extra' => pw_service_extra($key),
         'steps' => $steps,
-        'services_label' => pw_section_enabled('services') ? pw_text('services_nav') : '',
+        'services_label' => pw_section_enabled('services') ? pw_text('nav_services') : '',
         'title_count' => pw_count_words(pw_sp_text($key, 'hero_title')),
     );
 }

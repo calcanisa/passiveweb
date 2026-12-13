@@ -626,7 +626,24 @@ function pw_local_anchors()
     }
     $key = pw_current_service();
     if ('' === $key) {
-        return array();
+        $site = pw_current_site_page();
+        if ('' === $site || !pw_site_page_has_template($site)) {
+            return array();
+        }
+        $anchors = array('main', 'contact');
+        if ('work' === $site) {
+            $anchors[] = 'projects';
+            if (pw_on('pg_work_process')) {
+                $anchors[] = 'process';
+            }
+        }
+        if ('faq' === $site) {
+            $anchors[] = 'help';
+        }
+        if ('about' === $site) {
+            $anchors[] = 'story';
+        }
+        return $anchors;
     }
     $anchors = array('home', 'intro', 'features', 'why', 'contact');
     if (!empty(pw_service_faqs($key))) {

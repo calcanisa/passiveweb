@@ -118,10 +118,15 @@ function pw_fields()
 
     $fields['pw_header'] = array(
         'title' => 'Header',
-        'description' => 'Upload your logo under Site Identity. The menu is built from the menu labels in each section.',
+        'description' => 'Upload your logo under Site Identity. Empty a menu label to hide that link. The pages are edited under Passive Web Pages.',
         'fields' => array(
             'logo_text' => pw_f('text', 'Brand name (shown when no logo is uploaded)', 'Passive Web'),
             'logo_tagline' => pw_f('text', 'Brand tagline', 'Dream Catchers'),
+            'nav_about' => pw_f('text', 'Menu: About Us label', 'About Us'),
+            'nav_services' => pw_f('text', 'Menu: Services label', 'Services'),
+            'nav_work' => pw_f('text', 'Menu: Our work label', 'Our work'),
+            'nav_faq' => pw_f('text', 'Menu: FAQ label', 'FAQ'),
+            'nav_contact' => pw_f('text', 'Menu: Contact label', 'Contact'),
             'header_cta_text' => pw_f('text', 'Header button text', 'Get a free quote'),
             'header_cta_link' => pw_f('text', 'Header button link', '#contact'),
         ),
@@ -151,7 +156,6 @@ function pw_fields()
 
     $about = array(
         'about_enable' => pw_f('checkbox', 'Show this section', true),
-        'about_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'Who we help'),
         'about_eyebrow' => pw_f('text', 'Small label', 'Who we help'),
         'about_title' => pw_f('text', 'Heading', 'Whatever you dream of online, we make it real'),
         'about_text' => pw_f('textarea', 'Paragraph', 'We are still dream catchers. Our aim is simple: help people who want to be online. Whether you are starting an online business, need a personal website, a landing page for your next campaign or a full business website, we take your idea and turn it into something that works and earns.'),
@@ -189,7 +193,6 @@ function pw_fields()
 
     $services = array(
         'services_enable' => pw_f('checkbox', 'Show this section', true),
-        'services_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'Services'),
         'services_eyebrow' => pw_f('text', 'Small label', 'What we do'),
         'services_title' => pw_f('text', 'Heading', 'Every service your business needs online, under one roof'),
         'services_text' => pw_f('textarea', 'Paragraph', 'From the first sketch to the server it runs on, we cover every layer a modern business needs. Pick one service or hand us the whole project, either way it gets built properly.'),
@@ -227,7 +230,6 @@ function pw_fields()
         'description' => 'Add projects under Projects in the admin menu. This section and its menu link only show once at least one project is published.',
         'fields' => array(
             'work_enable' => pw_f('checkbox', 'Show this section', true),
-            'work_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'Our work'),
             'work_eyebrow' => pw_f('text', 'Small label', 'Our work'),
             'work_title' => pw_f('text', 'Heading', 'Websites and apps we have built'),
             'work_text' => pw_f('textarea', 'Paragraph', 'A few of the websites, apps and platforms we have designed, built and launched for businesses in Pretoria and beyond.'),
@@ -238,7 +240,6 @@ function pw_fields()
 
     $ai = array(
         'ai_enable' => pw_f('checkbox', 'Show this section', true),
-        'ai_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', ''),
         'ai_eyebrow' => pw_f('text', 'Small label', 'AI Engineers'),
         'ai_title' => pw_f('text', 'Heading', 'Built with the latest AI. Engineered for speed, security and search.'),
         'ai_text' => pw_f('textarea', 'Paragraph', 'We are AI engineers. We use the latest AI technologies to design and build advanced websites and applications, then optimise every single one so it loads fast, stays secure and gets found on search engines.'),
@@ -266,7 +267,6 @@ function pw_fields()
 
     $inc = array(
         'included_enable' => pw_f('checkbox', 'Show this section', true),
-        'included_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'All inclusive'),
         'included_eyebrow' => pw_f('text', 'Small label', 'We do everything'),
         'included_title' => pw_f('text', 'Heading', 'From business registration to launch day, we handle it all'),
         'included_text' => pw_f('textarea', 'Paragraph', 'Starting a business online has a lot of moving parts. We take care of every one of them, so you can focus on what you do best.'),
@@ -293,7 +293,6 @@ function pw_fields()
         'title' => 'Section: AI Training',
         'fields' => array(
             'training_enable' => pw_f('checkbox', 'Show this section', true),
-            'training_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'AI Training'),
             'training_eyebrow' => pw_f('text', 'Small label', 'AI Training'),
             'training_title' => pw_f('text', 'Heading', 'Put AI to work in your business'),
             'training_text' => pw_f('textarea', 'Paragraph', 'We train anybody who wants to use AI to help their business. Business owners, teams and individuals learn practical, hands on skills with no jargon, built around the work you actually do.'),
@@ -311,7 +310,6 @@ function pw_fields()
 
     $process = array(
         'process_enable' => pw_f('checkbox', 'Show this section', true),
-        'process_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'Process'),
         'process_eyebrow' => pw_f('text', 'Small label', 'How it works'),
         'process_title' => pw_f('text', 'Heading', 'From dream to launch in four steps'),
     );
@@ -330,7 +328,6 @@ function pw_fields()
 
     $faq = array(
         'faq_enable' => pw_f('checkbox', 'Show this section', true),
-        'faq_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'FAQ'),
         'faq_eyebrow' => pw_f('text', 'Small label', 'Questions'),
         'faq_title' => pw_f('text', 'Heading', 'Web design in Pretoria, answered'),
         'faq_text' => pw_f('textarea', 'Paragraph', 'Still wondering about something? Ask us anything, we are happy to help.'),
@@ -357,7 +354,6 @@ function pw_fields()
         'description' => 'Form labels, options and the email address that receives quotes are under Passive Web Core, Quote Form.',
         'fields' => array(
             'contact_enable' => pw_f('checkbox', 'Show this section', true),
-            'contact_nav' => pw_f('text', 'Menu label (empty hides it from the menu)', 'Contact'),
             'contact_eyebrow' => pw_f('text', 'Small label', 'Get in touch'),
             'contact_title' => pw_f('text', 'Heading', 'Let us catch your dream'),
             'contact_text' => pw_f('textarea', 'Paragraph', 'Tell us what you need. We reply quickly with a clear plan and a clear written quote.'),
@@ -388,6 +384,7 @@ function pw_fields()
     );
 
     $fields = array_merge($fields, pw_service_page_sections());
+    $fields = array_merge($fields, pw_site_page_sections());
     return $fields;
 }
 

@@ -2539,6 +2539,29 @@ textarea {
   margin: 0;
 }
 
+.pw-footer__legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.pw-footer__legal a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--text-rgb), .2);
+  text-underline-offset: 4px;
+  transition: color .3s, text-decoration-color .3s;
+}
+
+.pw-footer__legal a:hover,
+.pw-footer__legal a:focus-visible,
+.pw-footer__legal a[aria-current="page"] {
+  color: var(--text);
+  text-decoration-color: var(--a1);
+}
+
 .pw-footer__top {
   display: inline-flex;
   align-items: center;
@@ -2616,6 +2639,15 @@ textarea {
 .pw-prose h2,
 .pw-prose h3 {
   margin: 1.6em 0 .6em;
+  line-height: 1.2;
+}
+
+.pw-prose h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+}
+
+.pw-prose li + li {
+  margin-top: .4em;
 }
 
 .pw-prose a {

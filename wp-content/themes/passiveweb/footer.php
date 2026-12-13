@@ -4,6 +4,7 @@ if (!defined('ABSPATH')) {
 }
 $pw_nav = pw_nav_items();
 $pw_socials = pw_socials();
+$pw_legal = pw_legal_links();
 $pw_services = '' !== pw_text('footer_services_title') ? pw_service_links() : array();
 ?>
 </main>
@@ -64,6 +65,15 @@ $pw_services = '' !== pw_text('footer_services_title') ? pw_service_links() : ar
         </div>
         <div class="pw-footer__bottom">
             <p><?php echo esc_html(pw_year(pw_text('footer_copyright'))); ?></p>
+            <?php if (!empty($pw_legal)) : ?>
+                <nav class="pw-footer__legal" aria-label="Legal">
+                    <ul>
+                        <?php foreach ($pw_legal as $pw_link) : ?>
+                            <li><a href="<?php echo esc_url($pw_link['url']); ?>"<?php echo $pw_link['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html($pw_link['label']); ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </nav>
+            <?php endif; ?>
             <?php if ('' !== pw_text('footer_top_text')) : ?>
                 <a class="pw-footer__top" href="#top"><?php pw_e('footer_top_text'); ?><span aria-hidden="true"><?php echo pw_icon('arrow-up'); ?></span></a>
             <?php endif; ?>
