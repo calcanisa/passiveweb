@@ -605,6 +605,15 @@ function pw_is_wp_privacy_template($post)
     return '' === trim($content) || false !== strpos($content, 'privacy-policy-tutorial') || false !== strpos($content, 'Suggested text:');
 }
 
+function pw_site_pages_author()
+{
+    if (current_user_can('publish_pages')) {
+        return get_current_user_id();
+    }
+    $admins = get_users(array('role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID'));
+    return !empty($admins) ? (int) $admins[0] : 0;
+}
+
 function pw_create_site_page($key, $cfg)
 {
     $content = in_array($key, array('terms', 'privacy'), true) ? pw_legal_content($key) : '';
@@ -614,7 +623,7 @@ function pw_create_site_page($key, $cfg)
         'post_title' => $cfg['page_title'],
         'post_name' => $cfg['slug'],
         'post_content' => $content,
-        'post_author' => get_current_user_id(),
+        'post_author' => pw_site_pages_author(),
         'comment_status' => 'closed',
         'ping_status' => 'closed',
     ), true);
@@ -622,12 +631,13 @@ function pw_create_site_page($key, $cfg)
 
 function pw_ensure_site_pages()
 {
-    if (wp_doing_ajax() || !current_user_can('publish_pages')) {
-        return;
-    }
     if (PW_SITE_PAGES_VERSION === get_option('pw_site_pages_version')) {
         return;
     }
+    if (wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || get_transient('pw_site_pages_lock')) {
+        return;
+    }
+    set_transient('pw_site_pages_lock', 1, MINUTE_IN_SECONDS);
     $complete = true;
     foreach (pw_site_page_config() as $key => $cfg) {
         if (pw_site_page_id($key)) {
@@ -659,12 +669,8 @@ function pw_ensure_site_pages()
             }
         }
         $existing = get_page_by_path($cfg['slug'], OBJECT, 'page');
-        if ($existing instanceof WP_Post) {
-            if ('publish' === $existing->post_status) {
-                set_theme_mod(pw_pg_key($key, 'page'), (int) $existing->ID);
-            } else {
-                $complete = false;
-            }
+        if ($existing instanceof WP_Post && 'publish' === $existing->post_status) {
+            set_theme_mod(pw_pg_key($key, 'page'), (int) $existing->ID);
             continue;
         }
         $id = pw_create_site_page($key, $cfg);
@@ -679,9 +685,10 @@ function pw_ensure_site_pages()
     }
     if ($complete) {
         update_option('pw_site_pages_version', PW_SITE_PAGES_VERSION, false);
+        delete_transient('pw_site_pages_lock');
     }
 }
-add_action('admin_init', 'pw_ensure_site_pages');
+add_action('init', 'pw_ensure_site_pages', 20);
 add_action('after_switch_theme', 'pw_ensure_site_pages');
 
 function pw_site_page_state($states, $post)
