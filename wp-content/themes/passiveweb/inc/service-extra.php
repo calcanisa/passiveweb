@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-function pw_service_art($key)
+function pw_service_art($key, $suffix = '')
 {
     $arts = array(
         'webdesign' => '<rect x="40" y="60" width="360" height="270" rx="20" fill="none" stroke="url(#pw-sa-webdesign)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><line x1="40" y1="100" x2="400" y2="100" fill="none" stroke="url(#pw-sa-webdesign)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></line><circle cx="66" cy="80" r="5" fill="url(#pw-sa-webdesign)" fill-opacity="1"></circle><circle cx="86" cy="80" r="5" fill="url(#pw-sa-webdesign)" fill-opacity="0.7"></circle><circle cx="106" cy="80" r="5" fill="url(#pw-sa-webdesign)" fill-opacity="0.45"></circle><rect x="70" y="128" width="170" height="20" rx="6" fill="url(#pw-sa-webdesign)" fill-opacity="0.9"></rect><rect x="70" y="160" width="130" height="10" rx="5" fill="url(#pw-sa-webdesign)" fill-opacity="0.4"></rect><rect x="70" y="180" width="150" height="10" rx="5" fill="url(#pw-sa-webdesign)" fill-opacity="0.4"></rect><rect x="270" y="124" width="100" height="80" rx="12" fill="url(#pw-sa-webdesign)" fill-opacity="0.25" stroke="url(#pw-sa-webdesign)" stroke-width="3"></rect><rect x="70" y="228" width="90" height="72" rx="12" fill="none" stroke="url(#pw-sa-webdesign)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="175" y="228" width="90" height="72" rx="12" fill="none" stroke="url(#pw-sa-webdesign)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="280" y="228" width="90" height="72" rx="12" fill="none" stroke="url(#pw-sa-webdesign)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M330 290 L330 350 L344 336 L356 362 L366 357 L354 331 L374 331 Z" fill="#f6eee3" stroke="#0c0806" stroke-width="3" stroke-linejoin="round"></path><circle cx="70" cy="390" r="14" fill="url(#pw-sa-webdesign)" fill-opacity="1"></circle><circle cx="110" cy="390" r="14" fill="url(#pw-sa-webdesign)" fill-opacity="0.6"></circle><circle cx="150" cy="390" r="14" fill="url(#pw-sa-webdesign)" fill-opacity="0.3"></circle>',
@@ -17,8 +17,12 @@ function pw_service_art($key)
     if (!isset($arts[$key])) {
         return '';
     }
-    $id = 'pw-sa-' . $key;
-    return '<svg class="pw-svc-art__svg" viewBox="0 0 440 440" width="440" height="440" aria-hidden="true" focusable="false"><defs><linearGradient id="' . esc_attr($id) . '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="440"><stop offset="0%" style="stop-color:var(--a1)"/><stop offset="55%" style="stop-color:var(--a2)"/><stop offset="100%" style="stop-color:var(--a3)"/></linearGradient></defs>' . $arts[$key] . '</svg>';
+    $id = 'pw-sa-' . $key . ('' !== $suffix ? '-' . sanitize_key($suffix) : '');
+    $body = $arts[$key];
+    if ($id !== 'pw-sa-' . $key) {
+        $body = str_replace('url(#pw-sa-' . $key . ')', 'url(#' . $id . ')', $body);
+    }
+    return '<svg class="pw-svc-art__svg" viewBox="0 0 440 440" width="440" height="440" aria-hidden="true" focusable="false"><defs><linearGradient id="' . esc_attr($id) . '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="440"><stop offset="0%" style="stop-color:var(--a1)"/><stop offset="55%" style="stop-color:var(--a2)"/><stop offset="100%" style="stop-color:var(--a3)"/></linearGradient></defs>' . $body . '</svg>';
 }
 
 function pw_service_extra_defaults()

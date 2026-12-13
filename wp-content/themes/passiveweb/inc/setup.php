@@ -64,6 +64,9 @@ function pw_enqueue()
     }
     wp_enqueue_style('pw-main', PW_URI . '/assets/css/main.css', array(), pw_asset_version('/assets/css/main.css'));
     wp_add_inline_style('pw-main', pw_css_variables());
+    if (function_exists('pw_current_service') && '' !== pw_current_service()) {
+        wp_enqueue_style('pw-service-layouts', PW_URI . '/assets/css/service-layouts.css', array('pw-main'), pw_asset_version('/assets/css/service-layouts.css'));
+    }
 
     wp_enqueue_script('pw-main', PW_URI . '/assets/js/main.js', array(), pw_asset_version('/assets/js/main.js'), array(
         'in_footer' => true,
