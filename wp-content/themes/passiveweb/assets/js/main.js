@@ -104,28 +104,35 @@
     });
 
     var links = $$('[data-nav-link]');
-    if (!links.length || !hasIO) {
+    if (!links.length || !hasIO || $('.pw-nav__link[aria-current]')) {
       return;
     }
     var map = {};
+    var visible = {};
     links.forEach(function (l) {
       map[l.getAttribute('data-nav-link')] = l;
     });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var link = map[entry.target.id];
-        if (!link) {
-          return;
-        }
-        if (entry.isIntersecting) {
-          links.forEach(function (l) {
-            l.classList.remove('is-active');
-          });
-          link.classList.add('is-active');
+    var order = Object.keys(map);
+    function paint() {
+      var active = '';
+      order.forEach(function (id) {
+        if (visible[id]) {
+          active = id;
         }
       });
+      links.forEach(function (l) {
+        l.classList.toggle('is-active', active !== '' && l === map[active]);
+      });
+    }
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (map[entry.target.id]) {
+          visible[entry.target.id] = entry.isIntersecting;
+        }
+      });
+      paint();
     }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function (id) {
+    order.forEach(function (id) {
       var sec = d.getElementById(id);
       if (sec) {
         spy.observe(sec);
