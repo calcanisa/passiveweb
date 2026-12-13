@@ -92,14 +92,14 @@ add_filter('template_include', 'pw_site_page_template', 21);
 function pw_about_defaults()
 {
     return array(
-        'seo_title' => 'About Passive Web | AI Engineers in Pretoria, 25+ Years',
-        'seo_desc' => 'Meet Passive Web, AI engineers and web developers in Pretoria with more than 25 years of experience building websites, apps, software and AI.',
+        'seo_title' => 'About Passive Web | AI Engineers in Pretoria',
+        'seo_desc' => 'Meet Passive Web, a new team of AI engineers and web developers in Pretoria bringing more than 25 years of experience to websites, apps and AI.',
         'hero_eyebrow' => 'About Passive Web',
-        'hero_title' => 'More than 25 years of',
-        'hero_highlight' => 'catching dreams',
-        'hero_text' => 'Passive Web is a team of web developers and AI engineers in Pretoria. For more than 25 years we have designed, built, hosted and marketed websites, apps and software for businesses in South Africa and around the world. You stay passive. We handle everything.',
+        'hero_title' => 'More than 25 years of experience,',
+        'hero_highlight' => 'now catching dreams',
+        'hero_text' => 'Passive Web is a new team of web developers and AI engineers in Pretoria. We may be new, but we bring more than 25 years of experience designing, building, hosting and marketing websites, apps and software for businesses in South Africa and around the world. You stay passive. We handle everything.',
         'stats' => array(
-            array('25+', 'years of experience building for the web'),
+            array('25+', 'years of experience we bring to your project'),
             array('7', 'services under one roof'),
             array('100%', 'satisfaction or the charge is R0'),
             array('1', 'team from first idea to launch day'),
