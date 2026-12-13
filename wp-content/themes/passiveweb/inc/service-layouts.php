@@ -326,7 +326,7 @@ function pw_sv_extra_body($e, $style)
 
 function pw_sv_work()
 {
-    $projects = pw_get_projects(3);
+    $projects = pw_get_projects(4);
     if (empty($projects)) {
         return;
     }
@@ -340,13 +340,13 @@ function pw_sv_work()
             </div>
             <ul class="sv-work__grid" data-stagger>
                 <?php foreach ($projects as $i => $project) : ?>
-                    <li class="sv-work__item<?php echo 0 === $i ? ' sv-work__item--big' : ''; ?>" data-reveal style="--i:<?php echo (int) $i; ?>">
+                    <li class="sv-work__item" data-reveal style="--i:<?php echo (int) $i; ?>">
                         <div class="sv-work__shot">
                             <?php if ($project['shot']) : ?>
                                 <?php echo wp_get_attachment_image($project['shot'], 'pw-shot', false, array(
                                     'loading' => 'lazy',
                                     'decoding' => 'async',
-                                    'sizes' => 0 === $i ? '(max-width: 960px) 100vw, 700px' : '(max-width: 960px) 100vw, 460px',
+                                    'sizes' => '(max-width: 560px) 100vw, (max-width: 960px) 50vw, 300px',
                                     'alt' => sprintf('%s website screenshot', $project['title']),
                                 )); ?>
                             <?php else : ?>
