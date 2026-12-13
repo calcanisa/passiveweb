@@ -620,6 +620,35 @@ function pw_sv_why($c)
     <?php
 }
 
+function pw_step_icon($i)
+{
+    $icons = array('spark', 'design', 'code', 'rocket');
+    return isset($icons[$i]) ? $icons[$i] : 'check';
+}
+
+function pw_faq_icon($question)
+{
+    $map = array(
+        'card' => 'cost|price|pay|how much|afford|quote',
+        'heart' => 'free|happy|satisf',
+        'layers' => 'move|migrat|transfer|existing',
+        'shield' => 'secur|hack|down|backup|safe|protect|penetration',
+        'code' => 'wordpress|update|redesign|api|rust',
+        'pin' => 'pretoria|where|located',
+        'clock' => 'how long|time|when',
+        'cpu' => 'ai|agents?|automat|chatbot',
+        'mobile' => 'apps?\b|mobile|phone|android|ios\b',
+        'search' => 'google|seo|rank',
+        'mail' => 'email|domain',
+    );
+    foreach ($map as $icon => $pattern) {
+        if (preg_match('/\b(?:' . $pattern . ')/i', $question)) {
+            return $icon;
+        }
+    }
+    return 'chat';
+}
+
 function pw_sv_process($c)
 {
     $steps = $c['steps'];
@@ -657,6 +686,9 @@ function pw_sv_process($c)
                                 <span class="sv-num" aria-hidden="true"><?php echo esc_html(0 === $v ? str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) : (string) ($i + 1)); ?></span>
                             <?php endif; ?>
                             <div>
+                                <?php if (6 === $v) : ?>
+                                    <span class="sv-steprows__icon" aria-hidden="true"><?php echo pw_icon(pw_step_icon($i)); ?></span>
+                                <?php endif; ?>
                                 <h3><?php echo esc_html(3 === $v ? ($i + 1) . '. ' . $step['title'] : $step['title']); ?></h3>
                                 <p><?php echo esc_html($step['text']); ?></p>
                             </div>
@@ -700,7 +732,7 @@ function pw_sv_faq($c)
                 <?php pw_sv_head($c, 'sp_faq_eyebrow', $title, 'sp_faq_text'); ?>
                 <dl class="sv-qa-table" data-reveal>
                     <?php foreach ($items as $faq) : ?>
-                        <div><dt><?php echo esc_html($faq['q']); ?></dt><dd><?php echo esc_html($faq['a']); ?></dd></div>
+                        <div><dt><span class="sv-qa-table__icon" aria-hidden="true"><?php echo pw_icon(pw_faq_icon($faq['q'])); ?></span><?php echo esc_html($faq['q']); ?></dt><dd><?php echo esc_html($faq['a']); ?></dd></div>
                     <?php endforeach; ?>
                 </dl>
             <?php else : ?>
